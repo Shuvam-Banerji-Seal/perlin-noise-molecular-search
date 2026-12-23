@@ -4,8 +4,8 @@ title: "perlin-mole: Perlin-noise proposals for molecular structure search and t
 type: software
 license: GPL-3.0-or-later
 repository-code: "https://github.com/Shuvam-Banerji-Seal/perlin-noise-molecular-search"
-version: 1.0.0
-date-released: 2026-10-03
+version: 1.1.0
+date-released: 2026-12-23
 authors:
   - family-names: Banerji Seal
     given-names: Shuvam

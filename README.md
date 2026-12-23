@@ -6,12 +6,14 @@
 
 **Can Perlin noise, the smooth random texture of computer graphics, help find the stable structures of
 molecules?** This repository holds the code, all results and the DFT inputs of a controlled test of that
-idea. The key control is a Gaussian kick with **exactly the same correlation** as the Perlin kick.
+idea. The key control is a Gaussian kick with **the same covariance** as the Perlin kick.
 
 > **Verdict.** A Perlin field read over a molecule's bond graph gives valid, cheap, coherent moves for basin
-> hopping. Across 13 test suites it **never significantly beat its correlation-matched Gaussian**. Both
-> exploratory signals in its favour **failed pre-registered confirmation** on fresh seeds. The correlation
-> kernel and the move size decide search performance, not the noise family.
+> hopping. In a pre-specified test (2,000 paired runs, five molecules, MMFF94) it was **equivalent in average
+> recall to its covariance-matched Gaussian**: difference −0.005, 90% CI [−0.013, +0.004], margin ±0.02. It did
+> slightly worse on two of the five molecules. No Perlin advantage was reproducible in any of 13 test suites, and
+> two exploratory signals in its favour **were not confirmed** on fresh seeds. In the tested settings the matched
+> Gaussian is the simpler and cheaper choice, and a new structured noise should be tested against one.
 
 Code and results for: S. Banerji Seal and V. R. K. Ganapathy, *Perlin Noise Does Not Beat Correlation-Matched
 Gaussian Noise in Molecular Structure Search* (IISER Kolkata, 2026; manuscript).
@@ -29,8 +31,9 @@ The literal idea is to displace every atom by a Perlin field, $\mathbf R \to \ma
 MMFF94 relaxation a stereocentre can come back inverted (red CIP label). In the study, **9.9% of these
 relaxations changed the molecule's chemistry**.
 
-Reading the same kind of field on the molecule's bond graph and applying it as torsion changes (right) cannot
-do this. Bond lengths and stereocentres are untouched by construction.
+Reading the same kind of field on the molecule's bond graph and applying it as torsion changes (right) leaves bond
+lengths and stereocentres untouched. Only the relaxation of a badly clashed geometry can still invert a stereocentre,
+which was rare (0.14% of the propranolol relaxations, none for the other molecules); an optional guard rejects it.
 
 ### 2 · A Perlin field becomes one coherent kick; MMFF94 relaxes it; Metropolis decides
 
@@ -91,11 +94,11 @@ $$N(\mathbf x)=\sum_{\mathbf c\in\{0,1\}^d}\Big(\prod_{i=1}^d w_i(c_i)\Big)\,\ma
 with $w_i(1)=f(u_i)$, $w_i(0)=1-f(u_i)$ and $\mathbf u = \mathbf x-\lfloor\mathbf x\rfloor$. Fractal noise sums
 octaves, $F(\mathbf x)=\sum_{o<O} 0.5^{o}N(2^o\mathbf x)$ (two octaves by default). Gradients are analytic.
 
-### Formulation A: a Perlin landscape over torsion space (ruled out)
+### Formulation A: a Perlin landscape over torsion space (did not hold up)
 
 - **A2, gradient moves.** The move is $\Delta\boldsymbol\phi=-\eta\nabla F$ on the torsion torus. For any
-  stationary, reflection-symmetric field the gradient components are **uncorrelated** (Proposition 1), so these
-  moves are not collective. Evaluating the field costs $\Theta(k\,2^k)$ in $k$ torsions (Proposition 2).
+  stationary, reflection-symmetric field the gradient components are **uncorrelated** (Proposition 1), so the noise
+  gives neighbouring torsions no tendency to turn together. Evaluating the field costs $\Theta(k\,2^k)$ in $k$ torsions (Proposition 2).
 - **A1, energy bias.** Sampling $E+\lambda F$ is a static, random relative of metadynamics. Reweighting
   loses effective sample size as $e^{-\beta^2\lambda^2 v}$ (Proposition 5). On the alanine dipeptide a static
   bias never crossed the barrier. A drifting bias crossed no more often than its matched drifting Gaussian
@@ -118,8 +121,9 @@ octaves, $F(\mathbf x)=\sum_{o<O} 0.5^{o}N(2^o\mathbf x)$ (two octaves by defaul
 
 Let $K=\mathrm{Corr}(\Delta^{\mathrm P})$ be the correlation matrix of the Perlin kicks. Then
 $\Delta^{\mathrm G}\sim\mathcal N(\mathbf 0,\sigma^2K)$ has **the same mean and covariance** (Proposition 4).
-The two can differ only in cumulants of order four and higher. Perlin minus matched Gaussian therefore
-isolates what is specific to Perlin noise. Matched Gaussian minus independent kicks isolates the effect of
+The two can differ only in cumulants of order four and higher. $K$ has a closed form (`noise/kernel.py`); the runs
+estimate it from 8,192 draws of the same field, which leaves correlation errors of about 0.01. Perlin minus matched
+Gaussian therefore isolates what is specific to Perlin noise. Matched Gaussian minus independent kicks isolates the effect of
 correlation itself.
 
 ### Search and judges
@@ -144,25 +148,34 @@ repeat budget times:
 ## Results at a glance
 
 <p align="center">
-  <img src="figures/graphical_abstract.png" width="92%" alt="Graphical abstract: Perlin kicks and their correlation-matched Gaussian, 13 test suites against independent references, 0 of 20 contrasts favour Perlin, and the LJ38 signal fading under pre-registered tests"><br>
-  <em>Graphical abstract. (1) A Perlin field read at the torsion sites gives one smooth kick; the matched Gaussian has the same mean and covariance. (2) Thirteen test suites against independent references. (3) None of the 20 contrasts favours Perlin, and the most promising signal (LJ₃₈) fades under pre-registered tests.</em>
+  <img src="figures/graphical_abstract.png" width="92%" alt="Graphical abstract: Perlin kicks and their covariance-matched Gaussian, 13 test suites, equivalence in average recall within a margin of 0.02, and the LJ38 signal fading under pre-registered tests"><br>
+  <em>Graphical abstract. (1) A Perlin field read at the torsion sites gives one smooth kick; the matched Gaussian has the same mean and covariance. (2) Thirteen test suites. (3) The two are equivalent in average recall within ±0.02 on five molecules, and the most promising signal (LJ₃₈) fades under pre-registered tests.</em>
 </p>
 
 | Test suite | Reference | Perlin − matched Gaussian |
 |---|---|---|
+| **Pre-specified equivalence test**, 5 molecules × 400 fresh seeds | exhaustive torsion grids | recall **−0.005**, 90% CI [−0.013, +0.004], margin ±0.02: equivalent on average. Restricted mean time to the global minimum +1.0 relaxations [−6.5, +8.4], margin ±25: equivalent. At equal wall-clock time −0.012 [−0.020, −0.003]: equivalence not shown, the difference favours the Gaussian |
 | Flexible organics (decane, tetraglyme, Ac-(Ala)₃-NHMe, imatinib), σ = 30°/60°/120° | pooled low-energy minima | 28 comparisons; smallest Holm-adjusted P = 0.88; the only nominally significant differences favour the Gaussian |
-| 16-variant ablation, 5 molecules × 20 seeds | exhaustive torsion grids | recall +0.030 [−0.018, +0.080]; steps to global minimum −2 [−48, +42] |
-| 16 experimental X-ray conformations (PDB, COD) | experiment | min. RMSD −0.010 Å [−0.039, +0.017]; ETKDG embedding beats every basin-hopping proposal |
-| C₁₀H₂₂ isomers, diastereomers, enantiomers | exhaustive grids | no Perlin advantage (diastereomers favour the Gaussian) |
-| Cartesian kicks, unrelaxed MC, 12–18-torsion molecules | grids / jump statistics | no difference |
+| 16-variant ablation, 5 molecules × 20 seeds | exhaustive torsion grids | recall +0.030 [−0.017, +0.077]; steps to global minimum −2 [−47, +42] |
+| 16 experimental X-ray conformations (PDB, COD) | experiment | min. RMSD −0.010 Å [−0.037, +0.017]; ETKDG embedding gets within 1 Å sooner than every basin-hopping proposal, mostly on molecules with puckered rings |
+| C₁₀H₂₂ isomers, diastereomers, enantiomers | exhaustive grids | no significant difference after correction (diastereomers nominally favour the Gaussian) |
+| Cartesian kicks, unrelaxed MC, 12–18-torsion molecules | grids, pooled minima, jump statistics | no significant difference |
 | LJ₃₈ (exploratory 17/30 vs 11/30) | known global minimum | **pre-registered** confirmation 45/100 vs 35/100, P = 0.19; replication 137/300 vs 132/300, P = 0.74 |
-| Low-temperature hint | grids | **pre-registered** confirmation −0.010 [−0.038, +0.019] |
+| Low-temperature hint | grids | **pre-registered** confirmation −0.010 [−0.039, +0.019]; with the corrected reference −0.008 [−0.040, +0.025] |
 | Perlin energy bias (A1) vs well-tempered metadynamics | exact free energy | metadynamics wins on speed and accuracy |
-| Re-judging with ANI-2x and DFT | B3LYP-D3(BJ)/def2-TZVP | proposal comparison unchanged; the most stable conformer of drug-like molecules depends on the energy model |
+| Re-judging with ANI-2x and DFT | ANI-2x energies; B3LYP-D3(BJ)/def2-TZVP | no Perlin advantage survives correction with ANI-2x targets; the most stable conformer of drug-like molecules depends on the energy model |
+
+Brackets are 95% intervals unless stated. Only the first row is a test of equivalence. The other rows find no significant
+advantage and bound it (`results/revision/contrasts.json`); they do not show that the two proposals are equal.
+
+<p align="center">
+  <img src="figures/equivalence.png" width="88%" alt="Pre-specified equivalence test of Perlin noise against its matched Gaussian"><br>
+  <em>The equivalence test. Grey bands: margins fixed before the runs. Thick lines: 90% intervals; thin lines: 95% intervals.</em>
+</p>
 
 <p align="center">
   <img src="figures/ablation_forest.png" width="88%" alt="Ablation of Perlin-noise ingredients"><br>
-  <em>No ingredient of Perlin noise matters beyond its correlation (ablation, 17 paired contrasts, Holm-corrected).</em>
+  <em>No ingredient of Perlin noise gave a detectable gain (ablation, 17 paired contrasts, Holm-corrected).</em>
 </p>
 
 <p align="center">
@@ -182,6 +195,8 @@ repeat budget times:
 ```text
 src/perlin_mole/      the package
   proposals.py          torsion-space proposals: Perlin (formulation B), matched Gaussian, i.i.d., reset, ablation variants
+  noise/                periodic Perlin and fractal noise with analytic gradients; its exact covariance kernel (kernel.py)
+  stats.py              stratified paired intervals, equivalence tests (TOST), McNemar and Tango, detectable effects
   landscape.py          formulation A: Perlin landscape over torsion space (cost, gradient decorrelation)
   bias2d.py             formulation A1: Perlin bias on the alanine-dipeptide surface vs metadynamics
   chem.py, search.py    molecules, torsions, MMFF94 judge; basin hopping and the symmetry-aware minima archive
@@ -190,7 +205,9 @@ src/perlin_mole/      the package
   experimental.py, isomers.py, conformational.py   experimental structures, isomers/enantiomers, gas-phase energies
   clusters.py, cartesian.py, rigid_mc.py           Lennard-Jones clusters, Cartesian kicks, unrelaxed MC
   ml_judge.py           ANI-2x judge (TorchANI)
-scripts/              one runner per test suite, DFT (run_dft.py), figures, animations, reproduce.sh
+scripts/              one runner per test suite, the equivalence test (run_equivalence.py, analyse_equivalence.py),
+                      follow-up analyses (revision_analyses.py, measure_timing.py, record_provenance.py),
+                      DFT (run_dft.py), figures, animations, reproduce.sh
 tests/                unit tests (noise lattice zeros/periodicity/analytic gradients, torsion edits, RMSD, ...)
 data/                 experimental structures (PDB/COD, SDF + manifest) and gas-phase conformer energies
 results/              every result of the study (JSON, Markdown summaries, SDF, grids, run logs, pre-registrations)
@@ -202,26 +219,34 @@ docs/animations/      the animations above
 
 - **`results/<suite>/`** holds `report.json` or `<suite>.json` (all numbers), `summary.md` (readable tables)
   and the run logs for every test suite.
-- **Pre-registrations.** The analysis plans of the confirmatory tests were fixed before the fresh seeds were
-  run: `results/clusters_confirm/PREREGISTRATION.md`, `results/clusters_replication/PREREGISTRATION.md` and
-  `results/lowT_confirm/PREREGISTRATION.md`.
+- **`results/equivalence/`** holds the plan of the equivalence test, all 7,900 runs (`runs.pkl`: hit times, energies,
+  timings) and the analysis. `PLAN.sha256` and `ANALYSIS.sha256` are checksums of the plan, taken before the runs, and
+  of the analysis code, taken before any result was analysed; `sha256sum -c` verifies them.
+- **`results/revision/`** holds the follow-up analyses: residual mismatch of the control, temporal correlation, paired
+  LJ₃₈ tests, bounds and detectable effects for every suite, which reference minima a torsion search can reach, timings.
+- **Pre-registrations.** The plans of the confirmatory tests were written before the fresh seeds were run and are
+  internal (not lodged with a registry): `results/clusters_confirm/PREREGISTRATION.md`,
+  `results/clusters_replication/PREREGISTRATION.md`, `results/lowT_confirm/PREREGISTRATION.md` and
+  `results/equivalence/PREREGISTRATION.md`.
 - **`results/discoveries/sdf/`** has every low-energy MMFF94 minimum found, pooled over all runs and the
   exhaustive grids. These SDF files are also the geometries judged by DFT.
 - **`results/validation/` and `results/isomers/grids/`** hold the exhaustive torsion-grid references.
 - **`results/dft/`** holds the DFT results:
   - D1: gas-phase conformer energies at def2-TZVP geometries.
   - D2: def2-SVP single points on every discovered minimum.
-  - D3: def2-TZVP global-minimum arbitration.
+  - D3: def2-TZVP single points for the candidates preferred by each judge.
 - **Large raw files.** The 13 raw per-run files of 10 MB or more (`raw.pkl` and the full tetraglyme grid, 0.8 GB
   in total) are assets of the [v1.0.0 release](https://github.com/Shuvam-Banerji-Seal/perlin-noise-molecular-search/releases/tag/v1.0.0).
   `bash scripts/fetch_raw_results.sh` downloads them and checks them against `results/RAW_RESULTS.sha256`.
 - **`data/experimental/`.** The manifest gives each structure's PDB or COD identifier, resolution or R
-  factor, and SMILES. The study uses the 16 molecules listed in `results/experimental/experimental.json`.
+  factor, and SMILES; `provenance.json` gives the exact ligand copy, alternate location, occupancy and coordinate version.
+  Since v1.1.0 the (S)-ibuprofen crystal uses the coordinates of the published corrigendum (COD 2209438); the original
+  entry, COD 2202426, lists the (R) enantiomer. The study uses the 16 molecules listed in `results/experimental/experimental.json`.
   `scripts/fetch_experimental.py` re-fetches the structures from the RCSB PDB and the COD.
 
 ## Reproducing everything
 
-`bash scripts/reproduce.sh` regenerates every result and figure from scratch. It takes about 8–10 h on a
+`bash scripts/reproduce.sh` regenerates every result and figure from scratch. It takes about 12–14 h on a
 24-core node with one NVIDIA A100, and every step uses all cores. Single suites:
 
 | Suite | Command |
@@ -231,6 +256,7 @@ docs/animations/      the animations above
 | Experimental structures | `uv run python scripts/run_experimental.py --jobs $(nproc)` |
 | Isomers and enantiomers | `uv run python scripts/run_isomers.py conformational enantiomers diastereomers constitutional --seeds 10 --steps 300` |
 | Lennard-Jones clusters | `uv run python scripts/run_clusters.py --jobs $(nproc) --seeds 30` |
+| Equivalence test (pre-specified) | `uv run python scripts/run_equivalence.py run $(nproc) && uv run python scripts/measure_timing.py && uv run python scripts/revision_analyses.py && uv run python scripts/analyse_equivalence.py` (resumes from the shipped `runs.pkl`; move it away to run from scratch; the analyses need `scripts/fetch_raw_results.sh` first) |
 | LJ₃₈ confirmation (pre-registered) | `uv run python scripts/run_lj38_confirm.py $(nproc)` |
 | Regime hunt, temperature, Cartesian, 2-D bias | `./scripts/run_hunt.sh`, `scripts/run_hunt_kt.py`, `scripts/run_cartesian.py`, `scripts/run_bias2d.py` |
 | ANI-2x judge (GPU) | `uv run --extra gpu --extra plot python scripts/run_ml_judge.py` |
@@ -241,13 +267,24 @@ docs/animations/      the animations above
 - Functional: B3LYP-D3(BJ) with density fitting, SCF convergence 10⁻⁹ Eh.
 - D1: geomeTRIC optimisation (at most 200 steps) at def2-TZVP.
 - D2: def2-SVP single points at the MMFF94 geometries in `results/discoveries/sdf/`.
-- D3: def2-TZVP single points for the global-minimum candidates.
+- D3: def2-TZVP single points at the MMFF94 geometries of the candidates preferred by each judge.
 - The `dft` extra installs GPU4PySCF for CUDA 13. For a CPU run, import `rks` from `pyscf.dft` instead of
   `gpu4pyscf.dft`.
 
 **Software.** RDKit 2026.03.6, NumPy 2.5.3, SciPy 1.18.1, PyTorch 2.13 with TorchANI 2.9.0, PySCF 2.14.0 with
 GPU4PySCF 1.8.1 and geomeTRIC 1.1.1. The versions are pinned in `uv.lock`. Every run is seeded by (seed,
 method).
+
+## Changes
+
+**v1.1.0** (revision of the article)
+
+- Pre-specified equivalence test on fresh seeds (`results/equivalence/`).
+- Exact covariance kernel, a Gaussian control for the drifting field that matches all time lags, an adaptive Gaussian.
+- Paired statistics: intervals that resample seeds within molecules, McNemar tests, detectable effects.
+- Accessibility of the reference minima, end-to-end timings, provenance of every experimental structure.
+- Corrected (S)-ibuprofen reference structure; no pooled result changed at the quoted precision.
+- The raw result files of v1.0.0 are unchanged and stay with that release.
 
 ## Citation
 

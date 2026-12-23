@@ -8,9 +8,9 @@ Targets are the exhaustive-grid minima within 3.0 kcal/mol of the grid's global 
 
 | question | variant − reference | Δ final recall [95% CI] | p (Holm) | Δ steps to known global min [95% CI] | p (Holm) |
 |---|---|---|---|---|---|
-| Perlin vs matched (L=4), kT=3 | perlin(L=4) − gauss-corr(L=4) | +0.003 [-0.018, +0.024] | 0.97 (1) | +31.7 [-23.8, +89.7] | 0.391 (1) |
-| Perlin vs matched (L=8), kT=3 | perlin(L=8) − gauss-corr(L=8) | +0.007 [-0.019, +0.035] | 0.831 (1) | -3.9 [-81.3, +72.7] | 0.884 (1) |
-| correlation vs none, kT=3 | gauss-corr(L=8) − gauss-iid | +0.001 [-0.036, +0.033] | 0.427 (1) | -3.7 [-79.2, +74.3] | 0.695 (1) |
+| Perlin vs matched (L=4), kT=3 | perlin(L=4) − gauss-corr(L=4) | +0.003 [-0.018, +0.025] | 0.97 (1) | +31.7 [-23.2, +88.2] | 0.391 (1) |
+| Perlin vs matched (L=8), kT=3 | perlin(L=8) − gauss-corr(L=8) | +0.007 [-0.019, +0.036] | 0.831 (1) | -3.9 [-81.9, +71.2] | 0.884 (1) |
+| correlation vs none, kT=3 | gauss-corr(L=8) − gauss-iid | +0.001 [-0.032, +0.031] | 0.427 (1) | -3.7 [-76.3, +71.2] | 0.695 (1) |
 
 ## decane: 193 known low-energy minima
 

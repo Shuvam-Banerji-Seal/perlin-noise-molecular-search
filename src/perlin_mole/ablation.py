@@ -25,6 +25,7 @@ from scipy.stats import wilcoxon
 
 from perlin_mole.benchmark import KNOWN, MOLECULES, _system
 from perlin_mole.search import SymmetryRMSD
+from perlin_mole.stats import stratified_bootstrap
 from perlin_mole.validate import reference_targets
 
 E_TOL, RMSD_TOL = 0.1, 0.25
@@ -113,10 +114,26 @@ def _paired(a: dict, b: dict) -> tuple[np.ndarray, list]:
     return np.array([a[k] - b[k] for k in keys]), keys
 
 
-def _boot_ci(d: np.ndarray, n: int = 4000, seed: int = 0) -> tuple[float, float]:
-    rng = np.random.default_rng(seed)
-    means = d[rng.integers(0, len(d), size=(n, len(d)))].mean(axis=1)
-    return float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))
+def _boot_ci(d: np.ndarray, keys: list) -> tuple[float, float]:
+    """95% interval of the mean paired difference; seeds are resampled within molecules (``keys``: (molecule, seed))."""
+    strata: dict = {}
+    for k, v in zip(keys, d, strict=True):
+        strata.setdefault(k[0], []).append(v)
+    lo, hi = np.percentile(stratified_bootstrap({m: np.array(v) for m, v in strata.items()}), [2.5, 97.5])
+    return float(lo), float(hi)
+
+
+def refresh_intervals(rep: dict, tests: list[dict] | None = None) -> None:
+    """Recompute the intervals of a saved report from its per-run rows (after a change of the bootstrap)."""
+    for t in rep["tests"] if tests is None else tests:
+
+        def per(lab: str, key: str = t["metric"]) -> dict:
+            val = lambda r: (rep["budget"] + 1 if r[key] is None else r[key]) if key == "t_global" else r[key]  # noqa: E731
+            return {(r["molecule"], r["seed"]): val(r) for r in rep["rows"] if r["label"] == lab}
+
+        d, keys = _paired(per(t["variant"]), per(t["reference"]))
+        assert abs(d.mean() - t["mean_diff"]) < 1e-9
+        t["ci95"] = list(_boot_ci(d, keys))
 
 
 def _holm(ps: list[float]) -> list[float]:
@@ -225,7 +242,7 @@ def analyze(
             d, keys = _paired(per(a, key), per(b, key))
             nz = d[np.abs(d) > 1e-12]
             p = float(wilcoxon(d).pvalue) if nz.size >= 5 else 1.0
-            lo, hi = _boot_ci(d)
+            lo, hi = _boot_ci(d, keys)
             tests.append(
                 {
                     "variant": a,

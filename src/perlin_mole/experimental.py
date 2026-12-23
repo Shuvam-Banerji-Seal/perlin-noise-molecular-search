@@ -27,6 +27,7 @@ from rdkit import Chem
 from rdkit.Chem import rdForceFieldHelpers as ffh
 from scipy.stats import wilcoxon
 
+from perlin_mole.ablation import _boot_ci, _holm
 from perlin_mole.benchmark import Task, run_task
 from perlin_mole.search import SymmetryRMSD
 
@@ -178,21 +179,6 @@ def _work(task: Task) -> dict:
     return {"molecule": task.molecule, "method": task.method, "seed": task.seed, **m, "curve": first_hit_curve}
 
 
-def _holm(ps: list[float]) -> list[float]:
-    order = np.argsort(ps)
-    m, adj, run = len(ps), [1.0] * len(ps), 0.0
-    for rank, i in enumerate(order):
-        run = max(run, min(1.0, (m - rank) * ps[i]))
-        adj[i] = run
-    return adj
-
-
-def _boot(d: np.ndarray, n: int = 4000) -> list[float]:
-    rng = np.random.default_rng(0)
-    means = d[rng.integers(0, len(d), size=(n, len(d)))].mean(axis=1)
-    return [float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))]
-
-
 def paired_tests(rows: list[dict], pairs: list[tuple[str, str]]) -> list[dict]:
     """Wilcoxon + bootstrap over (molecule, seed) pairs; Holm within each metric."""
     metrics = {"min_rmsd": "lower", "rmsd_best": "lower", "t_1_censored": "lower", "success_1": "higher"}
@@ -214,7 +200,7 @@ def paired_tests(rows: list[dict], pairs: list[tuple[str, str]]) -> list[dict]:
                     "metric": metric,
                     "n": len(d),
                     "mean_diff": float(d.mean()),
-                    "ci95": _boot(d),
+                    "ci95": list(_boot_ci(d, keys)),
                     "a_better": int((sign * d > 1e-12).sum()),
                     "b_better": int((sign * d < -1e-12).sum()),
                     "p": p,
@@ -252,7 +238,12 @@ def evaluate(
     with ProcessPoolExecutor(max_workers=jobs, initializer=_init, initargs=(ctx,)) as pool:
         rows = list(pool.map(_work, tasks, chunksize=1))
 
-    for name in manifest:
+    return aggregate(rows, exp_info, methods, seeds, n_steps)
+
+
+def aggregate(rows: list[dict], exp_info: dict, methods: tuple[str, ...], seeds: int, n_steps: int) -> dict:
+    """Summaries and paired tests from per-run rows (``exp_info`` keys fix the molecule order)."""
+    for name in exp_info:
         best = min(r["best_energy"] for r in rows if r["molecule"] == name)
         exp_info[name]["e_best_found"] = best
         exp_info[name]["e_exp_relaxed_minus_best"] = exp_info[name]["e_exp_relaxed"] - best
@@ -277,7 +268,7 @@ def evaluate(
                     "median_min_rmsd": float(np.median([r["min_rmsd"] for r in rr if r["molecule"] == name])),
                     "median_rmsd_best": float(np.median([r["rmsd_best"] for r in rr if r["molecule"] == name])),
                 }
-                for name in manifest
+                for name in exp_info
             },
         }
     pairs = [("perlin", "gauss-corr"), ("perlin", "gauss-iid"), ("perlin", "etkdg"), ("perlin", "reset")]

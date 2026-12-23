@@ -123,17 +123,24 @@ def basin_hopping(
     energies, best = [e], [e]
     accepted = 0
     rejected_chem = 0
+    update = getattr(proposal, "update", None)  # feedback hook of adaptive proposals
     for step in range(1, n_steps + 1):
-        trial = system.apply_delta(xyz, proposal.sample(rng))
+        delta = proposal.sample(rng)
+        trial = system.apply_delta(xyz, delta)
         trial, e_t, conv = system.minimize(trial)
         unconverged += int(not conv)
         if guard is not None and not guard(trial):
             rejected_chem += 1
             energies.append(e_t)
             best.append(best[-1])
+            if update:
+                update(delta, False, False)
             continue
         archive.add(trial[heavy], e_t, step)
-        if e_t <= e or rng.random() < np.exp(-(e_t - e) / kT):
+        accept = e_t <= e or rng.random() < np.exp(-(e_t - e) / kT)
+        if update:
+            update(delta, accept, accept and abs(e_t - e) > 1e-3)
+        if accept:
             xyz, e = trial, e_t
             accepted += 1
         energies.append(e_t)

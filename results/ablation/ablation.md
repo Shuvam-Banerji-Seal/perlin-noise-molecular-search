@@ -8,23 +8,23 @@ Targets are the exhaustive-grid minima within 3.0 kcal/mol of the grid's global 
 
 | question | variant − reference | Δ final recall [95% CI] | p (Holm) | Δ steps to known global min [95% CI] | p (Holm) |
 |---|---|---|---|---|---|
-| Perlin vs matched Gaussian (baseline) | perlin(L=4) − gauss-corr(L=4) | +0.030 [-0.018, +0.080] | 0.293 (1) | -2.0 [-47.8, +42.4] | 0.955 (1) |
-| correlation vs none | gauss-corr(L=4) − gauss-iid | -0.033 [-0.084, +0.020] | 0.0224 (0.36) | +10.5 [-29.9, +51.6] | 0.905 (1) |
-| Perlin vs i.i.d. | perlin(L=4) − gauss-iid | -0.004 [-0.054, +0.049] | 0.471 (1) | +8.6 [-32.7, +48.9] | 0.97 (1) |
-| Perlin vs MCMM reset | perlin(L=4) − reset | +0.022 [-0.029, +0.080] | 0.337 (1) | -2.3 [-44.2, +38.9] | 0.855 (1) |
-| marginals: Gaussianize Perlin | perlin-gaussmarg(L=4) − perlin(L=4) | +0.033 [+0.001, +0.067] | 0.152 (1) | -40.1 [-76.1, -4.6] | 0.0181 (0.31) |
-| marginals: Perlin-shaped Gaussian | gauss-perlinmarg(L=4) − gauss-corr(L=4) | +0.036 [-0.016, +0.091] | 0.406 (1) | -33.5 [-72.3, +5.4] | 0.15 (1) |
-| octaves: 1 vs 2 | perlin-oct1(L=4) − perlin(L=4) | +0.034 [-0.012, +0.083] | 0.624 (1) | +5.4 [-33.8, +45.7] | 0.855 (1) |
-| octaves: 4 vs 2 | perlin-oct4(L=4) − perlin(L=4) | +0.003 [-0.042, +0.050] | 0.792 (1) | -14.1 [-50.2, +21.7] | 0.406 (1) |
-| 1 octave vs its matched Gaussian | perlin-oct1(L=4) − gauss-corr-oct1(L=4) | +0.040 [-0.008, +0.088] | 0.333 (1) | +41.5 [-2.5, +85.2] | 0.0535 (0.86) |
-| 4 octaves vs its matched Gaussian | perlin-oct4(L=4) − gauss-corr-oct4(L=4) | +0.009 [-0.037, +0.057] | 0.855 (1) | -3.4 [-46.0, +39.0] | 0.797 (1) |
-| random rotation off | perlin-norot(L=4) − perlin(L=4) | +0.004 [-0.050, +0.059] | 0.846 (1) | -7.8 [-49.4, +34.0] | 0.722 (1) |
-| no rotation vs its matched Gaussian | perlin-norot(L=4) − gauss-corr-norot(L=4) | +0.004 [-0.051, +0.058] | 0.796 (1) | +7.5 [-31.4, +46.3] | 0.932 (1) |
-| topology: shuffled sites | perlin-shuffled(L=4) − perlin(L=4) | +0.011 [-0.032, +0.054] | 0.607 (1) | -30.2 [-71.2, +11.5] | 0.425 (1) |
-| topology: shuffled (Gaussian) | gauss-corr-shuffled(L=4) − gauss-corr(L=4) | +0.039 [-0.013, +0.095] | 0.297 (1) | -14.2 [-52.5, +23.5] | 0.859 (1) |
-| temporal coherence on | perlin-drift(L=4) − perlin(L=4) | -0.041 [-0.088, +0.008] | 0.00362 (0.062) | +3.3 [-39.4, +45.9] | 0.506 (1) |
-| temporal coherence vs matched AR(1) Gaussian | perlin-drift(L=4) − gauss-ar1(L=4) | +0.005 [-0.041, +0.052] | 0.497 (1) | +1.2 [-40.0, +45.9] | 0.916 (1) |
-| temporal coherence (Gaussian) | gauss-ar1(L=4) − gauss-corr(L=4) | -0.016 [-0.061, +0.029] | 0.227 (1) | +0.2 [-41.7, +40.4] | 0.728 (1) |
+| Perlin vs matched Gaussian (baseline) | perlin(L=4) − gauss-corr(L=4) | +0.030 [-0.017, +0.077] | 0.293 (1) | -2.0 [-46.7, +41.8] | 0.955 (1) |
+| correlation vs none | gauss-corr(L=4) − gauss-iid | -0.033 [-0.082, +0.014] | 0.0224 (0.36) | +10.5 [-29.2, +48.5] | 0.905 (1) |
+| Perlin vs i.i.d. | perlin(L=4) − gauss-iid | -0.004 [-0.055, +0.047] | 0.471 (1) | +8.6 [-30.5, +46.8] | 0.97 (1) |
+| Perlin vs MCMM reset | perlin(L=4) − reset | +0.022 [-0.027, +0.071] | 0.337 (1) | -2.3 [-42.7, +37.7] | 0.855 (1) |
+| marginals: Gaussianize Perlin | perlin-gaussmarg(L=4) − perlin(L=4) | +0.033 [+0.001, +0.067] | 0.152 (1) | -40.1 [-75.1, -5.2] | 0.0181 (0.31) |
+| marginals: Perlin-shaped Gaussian | gauss-perlinmarg(L=4) − gauss-corr(L=4) | +0.036 [-0.015, +0.087] | 0.406 (1) | -33.5 [-70.9, +4.5] | 0.15 (1) |
+| octaves: 1 vs 2 | perlin-oct1(L=4) − perlin(L=4) | +0.034 [-0.009, +0.079] | 0.624 (1) | +5.4 [-33.0, +44.3] | 0.855 (1) |
+| octaves: 4 vs 2 | perlin-oct4(L=4) − perlin(L=4) | +0.003 [-0.043, +0.050] | 0.792 (1) | -14.1 [-49.3, +22.3] | 0.406 (1) |
+| 1 octave vs its matched Gaussian | perlin-oct1(L=4) − gauss-corr-oct1(L=4) | +0.040 [-0.003, +0.085] | 0.333 (1) | +41.5 [+2.3, +79.9] | 0.0535 (0.86) |
+| 4 octaves vs its matched Gaussian | perlin-oct4(L=4) − gauss-corr-oct4(L=4) | +0.009 [-0.036, +0.055] | 0.855 (1) | -3.4 [-44.5, +38.9] | 0.797 (1) |
+| random rotation off | perlin-norot(L=4) − perlin(L=4) | +0.004 [-0.048, +0.057] | 0.846 (1) | -7.8 [-47.8, +31.9] | 0.722 (1) |
+| no rotation vs its matched Gaussian | perlin-norot(L=4) − gauss-corr-norot(L=4) | +0.004 [-0.050, +0.058] | 0.796 (1) | +7.5 [-30.2, +44.0] | 0.932 (1) |
+| topology: shuffled sites | perlin-shuffled(L=4) − perlin(L=4) | +0.011 [-0.032, +0.053] | 0.607 (1) | -30.2 [-67.8, +8.5] | 0.425 (1) |
+| topology: shuffled (Gaussian) | gauss-corr-shuffled(L=4) − gauss-corr(L=4) | +0.039 [-0.013, +0.090] | 0.297 (1) | -14.2 [-49.7, +21.0] | 0.859 (1) |
+| temporal coherence on | perlin-drift(L=4) − perlin(L=4) | -0.041 [-0.088, +0.006] | 0.00362 (0.062) | +3.3 [-36.2, +42.9] | 0.506 (1) |
+| temporal coherence vs matched AR(1) Gaussian | perlin-drift(L=4) − gauss-ar1(L=4) | +0.005 [-0.041, +0.050] | 0.497 (1) | +1.2 [-40.1, +44.7] | 0.916 (1) |
+| temporal coherence (Gaussian) | gauss-ar1(L=4) − gauss-corr(L=4) | -0.016 [-0.059, +0.027] | 0.227 (1) | +0.2 [-41.8, +41.0] | 0.728 (1) |
 
 ## ala1: 7 known low-energy minima
 

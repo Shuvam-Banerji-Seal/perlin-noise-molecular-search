@@ -887,15 +887,11 @@ def fig_lj38() -> None:
     ax.legend(frameon=False, fontsize=6, ncol=2, loc="upper right")
     ax.set_title("a", loc="left", fontweight="bold", fontsize=9)
     ax = axes[1]
-    ns, ds, cis = [], [], []
-    for _, d in stages:
-        (k1, n), (k2, _) = d["perlin@2"], d["gauss-field@2"]
-        p1, p2 = k1 / n, k2 / n
-        se = np.sqrt(p1 * (1 - p1) / n + p2 * (1 - p2) / n)
-        ns.append(n)
-        ds.append(p1 - p2)
-        cis.append(1.96 * se)
-    ax.errorbar(ns, ds, yerr=cis, fmt="o-", color=C_PERLIN, ms=4, capsize=2, lw=0.9)
+    paired = json.loads((RES / "revision" / "lj38.json").read_text())  # Tango score intervals, paired by start
+    rows = [paired[f"{ph}|perlin@2|gauss-field@2"] for ph in ("exploratory", "confirmation", "replication")]
+    ns, ds = [q["n"] for q in rows], np.array([q["diff"] for q in rows])
+    lo, hi = np.array([q["ci95"] for q in rows]).T
+    ax.errorbar(ns, ds, yerr=[ds - lo, hi - ds], fmt="o-", color=C_PERLIN, ms=4, capsize=2, lw=0.9)
     ax.axhline(0, color="0.6", lw=0.6)
     ax.set_xscale("log")
     ax.set_xticks(ns, [str(n) for n in ns], fontsize=6.5)
@@ -909,9 +905,55 @@ def fig_lj38() -> None:
     save(fig, "lj38")
 
 
+def fig_equivalence() -> None:
+    """Equivalence run: Perlin minus matched Gaussian against the margins fixed beforehand."""
+    p = RES / "equivalence" / "analysis.json"
+    if not p.exists():
+        print("skip equivalence")
+        return
+    q = json.loads(p.read_text())
+    old = json.loads((RES / "revision" / "contrasts.json").read_text())
+    pr, st = q["primary_recall"], q["secondary_rmst"]
+    rows = [("earlier ablation, 20 seeds", old["ablation_recall"], False), ("all five molecules (primary)", pr, True)]
+    names = {**NICE, "ala1": "alanine dipeptide"}
+    mols = ("ala1", "decane", "tetraglyme", "ala3", "imatinib")
+    rows += [(names[m], pr["per_molecule"][m], False) for m in mols]
+    rows += [
+        ("equal wall-clock time", q["equal_time"], False),
+        ("minima reachable from start", q["reachable"], False),
+        ("grid + minima beyond grid", q["augmented_reference"]["contrast"], False),
+        ("without imatinib", q["without_imatinib"], False),
+        ("imatinib, ring prepared", q["ring_prepared"], False),
+    ]
+    steps = [("earlier ablation, 20 seeds", old["ablation_rmst"], False), ("all five molecules", st, True)]
+    steps += [(names[m], st["per_molecule"][m], False) for m in mols]
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.1), gridspec_kw={"width_ratios": [1.2, 1], "wspace": 0.88})
+    panels = [(axes[0], rows, 0.02, "{:+.3f}", "recall"), (axes[1], steps, 25.0, "{:+.0f}", "relaxations")]
+    for ax, rr, margin, fmt, unit in panels:
+        ax.axvspan(-margin, margin, color="0.9", lw=0, zorder=0)
+        ax.axvline(0, color="0.55", lw=0.7, zorder=1)
+        for y, (_, r, main) in enumerate(rr):
+            col = "k" if main else "0.35"
+            ax.plot(r["ci95"], [y, y], color=col, lw=0.9, zorder=2)
+            if "tost" in r:
+                ax.plot(r["tost"]["ci90"], [y, y], color=col, lw=3.0, solid_capstyle="butt", zorder=3)
+            ax.plot(r["mean"], y, "D" if main else "o", color=col, ms=5 if main else 3.6, zorder=4)
+            val = fmt.format(r["mean"])
+            val = "0" if float(val) == 0 else val.replace("-", "\u2212")
+            ax.text(1.02, y, val, transform=ax.get_yaxis_transform(), va="center", fontsize=6.3)
+        ax.set_yticks(range(len(rr)), [r[0] for r in rr], fontsize=6.6)
+        ax.set_ylim(len(rr) - 0.4, -0.6)
+        ax.tick_params(axis="y", length=0)
+        ax.spines["left"].set_visible(False)
+        ax.set_xlabel(f"Perlin $-$ matched Gaussian ({unit})", fontsize=7)
+    axes[0].set_title("(a) final recall")
+    axes[1].set_title("(b) mean time to global minimum")
+    save(fig, "equivalence")
+
+
 def fig_dft_main() -> None:
     """Scientific Reports Fig. 7: (a) predicted vs experimental conformational energies for three judges;
-    (b) def2-TZVP energy of each judge's global minimum relative to the def2-TZVP global minimum."""
+    (b) def2-TZVP single-point energy of each judge's lowest minimum relative to the lowest evaluated candidate."""
     p, p3 = RES / "dft" / "dft.json", RES / "dft" / "dft_d3.json"
     if not (p.exists() and p3.exists()):
         print("skip dft_main")
@@ -972,8 +1014,8 @@ def fig_dft_main() -> None:
                 ax.text(x, 0.02, "✓", ha="center", va="bottom", fontsize=7, color=col)
     short = {"decane": "n-decane", "tetraglyme": "tetraglyme", "ala3": "Ac-(Ala)$_3$-\nNHMe", "imatinib": "imatinib"}
     ax.set_xticks(range(len(mols)), [short.get(m, m) for m in mols], fontsize=6.5)
-    ax.set_ylabel("judge's global minimum:\nkcal/mol above DFT/def2-TZVP minimum", fontsize=7)
-    ax.set_title("(b) who finds the DFT global minimum?")
+    ax.set_ylabel("judge's preferred minimum: kcal/mol\nabove the lowest def2-TZVP candidate", fontsize=7)
+    ax.set_title("(b) which judge picks the lowest candidate?")
     ax.legend(frameon=False, fontsize=6, loc="upper left")
     fig.tight_layout()
     save(fig, "dft_main")
@@ -1117,54 +1159,14 @@ def fig_concept() -> None:
     save(fig, "fig1_panels")
 
 
-# Table 1 of the article: every Perlin-vs-matched-Gaussian contrast (Perlin minus matched Gaussian).
-# (suite, Perlin minus matched Gaussian, two-sided P, lower is better for Perlin, pre-registered)
-TABLE1 = [
-    ("Flexible organics, s30 L4", +0.006, 0.89, False, False),
-    ("Flexible organics, s30 L8", -0.026, 0.67, False, False),
-    ("Flexible organics, s60 L2", -0.064, 0.016, False, False),
-    ("Flexible organics, s60 L4", +0.046, 0.16, False, False),
-    ("Flexible organics, s60 L8", -0.037, 0.37, False, False),
-    ("Flexible organics, s120 L4", -0.007, 0.47, False, False),
-    ("Flexible organics, s120 L8", -0.022, 0.0087, False, False),
-    ("Ablation, recall", +0.030, 0.29, False, False),
-    ("Ablation, steps to GM", -2.0, 0.96, True, False),
-    ("Experimental structures, min RMSD", -0.010, 0.84, True, False),
-    ("C10H22 isomers", +0.001, 0.38, False, False),
-    ("Diastereomers", -0.055, 0.053, False, False),
-    ("Enantiomers (guarded)", -0.028, 0.16, False, False),
-    ("12-18-torsion molecules, s60", -0.002, 0.41, False, False),
-    ("12-18-torsion molecules, s120", -0.016, 0.13, False, False),
-    ("Cartesian kicks", -0.005, 0.71, False, False),
-    ("Unrelaxed MC", +0.033, 0.45, False, False),
-    ("LJ38 confirmation", +0.100, 0.19, False, True),
-    ("LJ38 replication", +0.017, 0.74, False, True),
-    ("Low-T confirmation", -0.010, 0.35, False, True),
-]
-
-
-def _table1() -> list[tuple]:
-    """TABLE1, checked against the generated LaTeX table when the paper sources are present."""
-    tex = ROOT / "paper" / "generated" / "tab_srep.tex"
-    if tex.exists():
-        rows = [ln for ln in tex.read_text().splitlines() if ln.count("&") == 5 and not ln.startswith("Suite")]
-        assert len(rows) == len(TABLE1), (len(rows), len(TABLE1))
-        for ln, (name, d, p, low, pre) in zip(rows, TABLE1, strict=True):
-            c = [x.strip() for x in ln.rstrip("\\ ").split("&")]
-            d_tex = float(re.search(r"\$\s*([+-][0-9.]+)", c[4]).group(1))
-            assert (d_tex, float(c[5])) == (d, p), (name, c)
-            assert low == ("steps" in c[2] or "RMSD" in c[2]) and pre == ("dagger" in c[0]), name
-    return TABLE1
-
-
 def fig_toc() -> None:
     """JCIM table-of-contents graphic (graphical abstract): 3.25 x 1.75 in, sans-serif text >= 6 pt, RGB TIF 300 dpi.
 
     1 Idea: a Perlin field read at the torsion sites gives one coherent kick (tetraglyme); the correlation-matched
       Gaussian kick has the same mean and covariance.
-    2 Test: 13 suites scored against independent references (icons drawn from the study's own data).
-    3 Result: the 20 Perlin-vs-matched-Gaussian contrasts of Table 1 placed by signed significance, and the LJ38
-      signal shrinking under pre-registered tests (diamonds).
+    2 Test: 13 suites (icons drawn from the study's own data).
+    3 Result: the pre-specified equivalence test (90% interval inside the margin) and the LJ38 signal shrinking under
+      pre-registered tests; diamonds mark analyses fixed before the runs.
     """
     from matplotlib.collections import LineCollection
     from matplotlib.colors import TwoSlopeNorm
@@ -1283,7 +1285,7 @@ def fig_toc() -> None:
 
         # ------------------------------------------------------------------ 2. test
         panel(1.11, 0.97, "#ecf1f7", "2", "13 test suites")
-        text(1.595, 1.50, "independent references", ha="center", va="top", color="0.25")
+        text(1.595, 1.50, "references & judges", ha="center", va="top", color="0.25")
         cells = [(1.355, 1.13), (1.835, 1.13), (1.355, 0.75), (1.835, 0.75), (1.355, 0.37), (1.835, 0.37)]
         labels = ["grids", "X-ray", "LJ minima", r"expt. $\Delta E$", "ANI-2x", "DFT"]
         iw, ih = 0.40, 0.25
@@ -1367,74 +1369,36 @@ def fig_toc() -> None:
 
         # ------------------------------------------------------------------ 3. result
         panel(2.105, 1.12, "#f1f1f1", "3", "Perlin ≈ Gaussian")
-        tab = _table1()
-        thr = -np.log10(0.05)
-        sx = np.array([(1 if (d < 0) == low else -1) * -np.log10(p) for _, d, p, low, _ in tab])
-        pre = np.array([r[4] for r in tab])
-        n_perlin = int(np.sum(sx > thr))
-        n_gauss = int(np.sum(sx < -thr))
-        text(2.665, 1.47, f"{n_perlin} of {len(tab)} favour Perlin", ha="center", va="top", fontweight="bold")
-        ax = axin(2.18, 1.08, 0.97, 0.25, off=False)
-        lim = 2.45
-        ax.axvspan(-thr, thr, color="#dbe7d3", lw=0, zorder=0)
-        for xv in (-thr, thr):
-            ax.axvline(xv, color="0.35", lw=0.5, ls=(0, (2, 1.5)), zorder=1)
-        lev = np.full(len(sx), -1)  # simple beeswarm: stack points that would overlap
-        for i in np.argsort(sx):
-            k = 0
-            while any(lev[j] == k and abs(sx[i] - sx[j]) < 0.17 for j in range(len(sx))):
-                k += 1
-            lev[i] = k
-        ys = 0.5 + (lev - lev.max() / 2) * min(0.22, 0.9 / (lev.max() + 1))
-        for xi, yi, pi in zip(sx, ys, pre, strict=True):
-            c = C_BLUE if xi < -thr else (C_RED if xi > thr else "0.3")
-            ax.scatter(
-                xi,
-                yi,
-                s=8 if pi else 5,
-                marker="D" if pi else "o",
-                color=c,
-                edgecolors="k" if pi else "none",
-                linewidths=0.35,
-                zorder=3,
-            )
-        ax.set_xlim(-lim, lim)
-        ax.set_ylim(0, 1)
-        ax.set_xticks([])
+        eq = json.loads((RES / "equivalence" / "analysis.json").read_text())["primary_recall"]
+        margin, (lo, hi) = eq["tost"]["margin"], eq["tost"]["ci90"]
+        assert eq["tost"]["equivalent"] and -margin < lo < hi < margin  # the panel title says so
+        text(2.665, 1.48, "equivalent on average", ha="center", va="top", fontweight="bold")
+        ax = axin(2.25, 1.145, 0.83, 0.21, off=False)
+        ax.axvspan(-margin, margin, color="#dbe7d3", lw=0, zorder=0)
+        ax.axvline(0, color="0.5", lw=0.5, zorder=1)
+        ax.plot([lo, hi], [0.36, 0.36], color="k", lw=1.6, solid_capstyle="butt", zorder=2)
+        ax.scatter(eq["mean"], 0.36, marker="D", s=9, color="k", linewidths=0, zorder=3)
+        ax.text(eq["mean"], 0.55, f"{eq['mean']:.3f}".replace("-", "\u2212"), fontsize=FS, ha="center", va="bottom")
+        ax.set_xlim(-1.45 * margin, 1.45 * margin)
+        ax.set_ylim(0, 1.15)
         ax.set_yticks([])
+        ax.set_xticks([-margin, 0, margin], [f"\u2212{margin:g}", "0", f"+{margin:g}"])
+        ax.tick_params(labelsize=FS, length=1.5, width=0.5, pad=1)
         for sp in ("left", "right", "top"):
             ax.spines[sp].set_visible(False)
-        x_in = lambda v: 2.18 + (v + lim) * 0.97 / (2 * lim)  # noqa: E731  data -> figure inches
-        mid = (lim + thr) / 2
-        text(x_in(-mid), 1.06, f"{n_gauss}", ha="center", va="top", color=C_BLUE, fontweight="bold")
-        text(
-            x_in(0),
-            1.06,
-            f"{len(tab) - n_perlin - n_gauss} n.s.",
-            ha="center",
-            va="top",
-            color="0.3",
-            fontweight="bold",
-        )
-        text(x_in(mid), 1.06, f"{n_perlin}", ha="center", va="top", color=C_RED, fontweight="bold")
-        text(2.18, 0.975, "← Gaussian", va="top", color=C_BLUE)
-        text(3.15, 0.975, "Perlin →", va="top", ha="right", color=C_RED)
+        text(2.665, 1.005, "difference in recall", ha="center", va="top", color="0.25")
         # the most promising signal (LJ38) shrinks under pre-registered testing
-        ex = json.loads((RES / "clusters" / "clusters.json").read_text())["clusters"]["38"]["methods"]
-        stages = [(round(ex["perlin@2"]["success"] * 30), round(ex["gauss-field@2"]["success"] * 30), 30)]
-        for sub in ("clusters_confirm", "clusters_replication"):
-            r = json.loads((RES / sub / "result.json").read_text())
-            stages.append((r["successes"]["perlin@2"], r["successes"]["gauss-field@2"], r["n"]))
+        lj = json.loads((RES / "revision" / "lj38.json").read_text())
+        stages = [lj[f"{k}|perlin@2|gauss-field@2"] for k in ("exploratory", "confirmation", "replication")]
         text(2.665, 0.85, r"LJ$_{38}$ signal fades", ha="center", va="top", fontweight="bold")
         ax = axin(2.40, 0.33, 0.80, 0.39, off=False)
         ax.axhline(0, color="0.5", lw=0.5)
-        for i, (a_, b_, n) in enumerate(stages):
-            p1, p2 = a_ / n, b_ / n
-            dv, hv = 100 * (p1 - p2), 100 * 1.96 * np.sqrt(p1 * (1 - p1) / n + p2 * (1 - p2) / n)
+        for i, r in enumerate(stages):
+            dv, (c0, c1) = 100 * r["diff"], (100 * c for c in r["ci95"])
             ax.errorbar(
                 i,
                 dv,
-                yerr=hv,
+                yerr=[[dv - c0], [c1 - dv]],
                 fmt="D" if i else "o",
                 ms=2.6,
                 color=C_RED,
@@ -1456,7 +1420,7 @@ def fig_toc() -> None:
         ax.set_xlim(-0.35, 2.95)
         ax.set_ylim(-38, 48)
         ax.set_xticks(range(3))
-        ax.set_xticklabels([str(n) for *_, n in stages])
+        ax.set_xticklabels([str(r["n"]) for r in stages])
         ax.set_yticks([0])
         ax.tick_params(labelsize=FS, length=1.5, width=0.5, pad=1)
         for sp in ("right", "top"):
@@ -1469,7 +1433,7 @@ def fig_toc() -> None:
         text(
             W / 2,
             0.115,
-            "Correlation and move size decide the search, not the noise family",
+            "Test structured noise against a covariance-matched Gaussian",
             ha="center",
             va="center",
             color="w",
@@ -1515,6 +1479,7 @@ if __name__ == "__main__":
         "concept": fig_concept,
         "toc": fig_toc,
         "dft_main": fig_dft_main,
+        "equivalence": fig_equivalence,
     }
     for k, f in jobs.items():
         if not which or k in which:

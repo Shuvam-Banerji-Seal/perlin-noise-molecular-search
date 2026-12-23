@@ -275,7 +275,7 @@ def lj38(seed: int = 5, budget: int = 260, stride: int = 3) -> None:
     _save(FuncAnimation(fig, draw, frames=len(snaps)), "lj38.gif", fps=8)
 
 
-# ---------------------------------------------------------------- 4. Cartesian kicks tear molecules; torsion kicks cannot
+# -------------------------------------------------------------- 4. Cartesian kicks tear molecules; torsion kicks cannot
 def _measured_break_rate(mol: str, method: str) -> float | None:
     """Fraction of relaxations that changed connectivity or stereochemistry in the Cartesian suite (raw.pkl)."""
     import pickle
@@ -356,13 +356,27 @@ def breaking(seed: int = 4, kicks: int = 6, ramp: int = 7, hold: int = 3, relax:
                 col = "#e67e22" if st > 0.15 else "0.35"
                 ax.plot(p[[a, b], 0], p[[a, b], 1], color=col, lw=2.2, solid_capstyle="round", zorder=2)
         for k, el in enumerate(elem):
-            ax.scatter(p[k, 0], p[k, 1], s=8 if el == "H" else 30, color=colour.get(el, "0.25"), zorder=3,
-                       edgecolors="w", linewidths=0.4)
+            ax.scatter(
+                p[k, 0],
+                p[k, 1],
+                s=8 if el == "H" else 30,
+                color=colour.get(el, "0.25"),
+                zorder=3,
+                edgecolors="w",
+                linewidths=0.4,
+            )
         if labels is not None:
             for k, lab in labels.items():
                 ok = lab == stereo[k]
-                ax.text(p[k, 0] + 0.25, p[k, 1] + 0.25, lab, fontsize=8, fontweight="bold", zorder=4,
-                        color="#1e8449" if ok else "#c0392b")
+                ax.text(
+                    p[k, 0] + 0.25,
+                    p[k, 1] + 0.25,
+                    lab,
+                    fontsize=8,
+                    fontweight="bold",
+                    zorder=4,
+                    color="#1e8449" if ok else "#c0392b",
+                )
         ax.set_xlim(-7.5, 7.5)
         ax.set_ylim(-4.6, 4.6)
         ax.set_aspect("equal")
@@ -398,8 +412,7 @@ def breaking(seed: int = 4, kicks: int = 6, ramp: int = 7, hold: int = 3, relax:
         note = f"; in the study {100 * rate:.1f}% of Cartesian Perlin relaxations of this molecule" if rate else ""
         fig.suptitle(
             "Ac-(Ala)$_3$-NHMe: Cartesian kicks tear bonds and can invert stereocentres, torsion kicks cannot"
-            f"\nCIP labels: green = as in the input, red = inverted{note}"
-            + (" changed its chemistry" if rate else ""),
+            f"\nCIP labels: green = as in the input, red = inverted{note}" + (" changed its chemistry" if rate else ""),
             fontsize=7.5,
         )
         fig.subplots_adjust(left=0.01, right=0.99, top=0.76, bottom=0.01, wspace=0.04)

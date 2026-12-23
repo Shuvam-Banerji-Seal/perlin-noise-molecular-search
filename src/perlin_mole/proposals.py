@@ -24,10 +24,12 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 import numpy as np
+from scipy.spatial.distance import cdist
 from scipy.special import ndtr, ndtri
 from scipy.stats import special_ortho_group
 
 from perlin_mole.noise import FractalNoise
+from perlin_mole.noise.kernel import perlin_kernel
 
 
 @dataclass
@@ -234,6 +236,95 @@ class PerlinFieldProposal:
         return np.nan_to_num(c, nan=0.0) + 1e-9 * np.eye(self.n_dof)
 
 
+@dataclass
+class GaussianDriftProposal:
+    """Gaussian random field with Perlin's exact isotropic kernel, read along a drifting path.
+
+    The control for ``PerlinFieldProposal(drift>0)`` that matches the *whole* space-time covariance: the
+    rotation, start offset and random-walk path have the same law, and only the field is Gaussian instead of
+    Perlin. Kicks at steps t, t' and torsions j, j' have correlation rho(|y_tj - y_t'j'|), y_tj = R x_j/L + o_t.
+    (``gauss-ar1`` matches lag 1 only.) The path does not depend on the state, so the run is drawn in one go.
+    """
+
+    coords: np.ndarray
+    sigma: float
+    corr_length: float
+    drift: float
+    n_steps: int
+    octaves: int = 2
+    jitter: float = 1e-6
+    name: str = "gauss-drift"
+    _kicks: np.ndarray | None = field(default=None, init=False, repr=False)
+    _t: int = field(default=0, init=False, repr=False)
+
+    def _draw(self, rng: np.random.Generator) -> np.ndarray:
+        k, d = self.coords.shape
+        step = rng.standard_normal((self.n_steps, d))
+        step *= self.drift / np.linalg.norm(step, axis=1, keepdims=True)
+        step[0] = 0.0
+        rot = special_ortho_group.rvs(d, random_state=rng) if d > 1 else np.eye(1)
+        y = ((self.coords / self.corr_length) @ rot.T)[None] + np.cumsum(step, axis=0)[:, None]
+        y = y.reshape(-1, d)
+        cov = perlin_kernel(cdist(y, y), self.octaves)
+        jitter = self.jitter
+        while True:
+            try:
+                root = np.linalg.cholesky(cov + jitter * np.eye(len(cov)))
+                break
+            except np.linalg.LinAlgError:
+                jitter *= 10.0
+                if jitter > 1e-2:
+                    raise
+        return (root @ rng.standard_normal(len(cov))).reshape(self.n_steps, k)
+
+    def sample(self, rng: np.random.Generator) -> np.ndarray:
+        if self._kicks is None:
+            self._kicks = self._draw(rng)
+        out = self.sigma * self._kicks[self._t]
+        self._t += 1
+        return out
+
+
+@dataclass
+class AdaptiveGaussianProposal:
+    """Gaussian kicks whose correlation and scale are learned during the run (adaptive-Metropolis style).
+
+    The correlation is that of the kicks that led to an accepted move into a different minimum, shrunk towards
+    the identity with prior weight ``2 n_dof``; the scale follows a Robbins-Monro update towards ``target``
+    acceptance. Starts as i.i.d. kicks of size ``sigma``. ``update`` is called by ``basin_hopping``.
+    """
+
+    n_dof: int
+    sigma: float
+    target: float = 0.3
+    gain: float = 0.05
+    bounds: tuple[float, float] = (np.deg2rad(20.0), np.deg2rad(120.0))
+    every: int = 10
+    name: str = "gauss-adaptive"
+
+    def __post_init__(self) -> None:
+        self._scatter = np.zeros((self.n_dof, self.n_dof))
+        self._n = 0
+        self._root = np.eye(self.n_dof)
+        self._sigma = self.sigma
+
+    def sample(self, rng: np.random.Generator) -> np.ndarray:
+        return self._sigma * (self._root @ rng.standard_normal(self.n_dof))
+
+    def update(self, delta: np.ndarray, accepted: bool, moved: bool) -> None:
+        self._sigma = float(np.clip(self._sigma * np.exp(self.gain * (accepted - self.target)), *self.bounds))
+        if not moved:
+            return
+        z = delta / np.sqrt(np.mean(delta**2))
+        self._scatter += np.outer(z, z)
+        self._n += 1
+        if self._n % self.every == 0:
+            n0 = 2 * self.n_dof
+            c = (self._scatter + n0 * np.eye(self.n_dof)) / (self._n + n0)
+            s = np.sqrt(np.diag(c))
+            self._root = CorrelatedGaussianProposal._sqrt(c / np.outer(s, s))
+
+
 def _stage(t: int, n_steps: int, n_stages: int) -> int:
     return min(n_stages - 1, t * n_stages // max(n_steps, 1))
 
@@ -275,6 +366,11 @@ def build_proposal(
         return RandomResetProposal(n_dof)
     if method == "gauss-iid":
         return GaussianProposal(n_dof, sigma)
+    if method == "gauss-adaptive":
+        return AdaptiveGaussianProposal(n_dof, sigma)
+    if method == "gauss-drift":
+        drift = ABLATIONS["perlin-drift"][0]["drift"]
+        return GaussianDriftProposal(dof_coords, sigma, corr_length, drift, max(n_steps, 1))
     if method in ABLATIONS:
         opts, kind = ABLATIONS[method]
         perlin = PerlinFieldProposal(

@@ -8,10 +8,10 @@ Targets are the exhaustive-grid minima within 3.0 kcal/mol of the grid's global 
 
 | question | variant − reference | Δ final recall [95% CI] | p (Holm) | Δ steps to known global min [95% CI] | p (Holm) |
 |---|---|---|---|---|---|
-| Cartesian Perlin vs matched field (L=2 A) | cart-perlin@2 − cart-gauss-field@2 | -0.005 [-0.047, +0.037] | 0.707 (1) | +9.8 [-34.5, +57.0] | 0.765 (1) |
-| Cartesian Perlin vs matched field (L=4 A) | cart-perlin@4 − cart-gauss-field@4 | +0.009 [-0.033, +0.053] | 0.866 (1) | -10.2 [-64.5, +45.3] | 0.79 (1) |
-| Cartesian Perlin (L=2 A) vs i.i.d. | cart-perlin@2 − cart-iid | -0.002 [-0.056, +0.060] | 0.396 (1) | +10.8 [-39.1, +60.0] | 0.627 (1) |
-| Cartesian correlated field vs i.i.d. | cart-gauss-field@2 − cart-iid | +0.003 [-0.049, +0.059] | 0.793 (1) | +0.9 [-58.0, +60.8] | 0.844 (1) |
+| Cartesian Perlin vs matched field (L=2 A) | cart-perlin@2 − cart-gauss-field@2 | -0.005 [-0.047, +0.038] | 0.707 (1) | +9.8 [-36.7, +55.5] | 0.765 (1) |
+| Cartesian Perlin vs matched field (L=4 A) | cart-perlin@4 − cart-gauss-field@4 | +0.009 [-0.032, +0.051] | 0.866 (1) | -10.2 [-65.5, +44.9] | 0.79 (1) |
+| Cartesian Perlin (L=2 A) vs i.i.d. | cart-perlin@2 − cart-iid | -0.002 [-0.057, +0.061] | 0.396 (1) | +10.8 [-36.0, +59.2] | 0.627 (1) |
+| Cartesian correlated field vs i.i.d. | cart-gauss-field@2 − cart-iid | +0.003 [-0.050, +0.059] | 0.793 (1) | +0.9 [-55.1, +59.3] | 0.844 (1) |
 
 ## imatinib: 79 known low-energy minima
 

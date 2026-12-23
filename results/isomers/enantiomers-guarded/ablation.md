@@ -8,10 +8,10 @@ Targets are the exhaustive-grid minima within 3.0 kcal/mol of the grid's global 
 
 | question | variant − reference | Δ final recall [95% CI] | p (Holm) | Δ steps to known global min [95% CI] | p (Holm) |
 |---|---|---|---|---|---|
-| Perlin vs matched Gaussian (baseline) | perlin(L=4) − gauss-corr(L=4) | -0.028 [-0.069, +0.014] | 0.158 (0.24) | +29.6 [+2.0, +57.3] | 0.312 (0.62) |
-| correlation vs none | gauss-corr(L=4) − gauss-iid | -0.031 [-0.075, +0.012] | 0.12 (0.24) | +3.8 [-16.5, +24.5] | 0.434 (0.62) |
-| Perlin vs i.i.d. | perlin(L=4) − gauss-iid | -0.059 [-0.104, -0.014] | 0.00988 (0.03) | +33.4 [+9.8, +58.1] | 0.0363 (0.15) |
-| Perlin vs MCMM reset | perlin(L=4) − reset | -0.065 [-0.105, -0.025] | 0.000938 (0.0038) | +21.2 [-6.0, +50.4] | 0.193 (0.58) |
+| Perlin vs matched Gaussian (baseline) | perlin(L=4) − gauss-corr(L=4) | -0.028 [-0.066, +0.011] | 0.158 (0.24) | +29.6 [+3.1, +54.0] | 0.312 (0.62) |
+| correlation vs none | gauss-corr(L=4) − gauss-iid | -0.031 [-0.072, +0.010] | 0.12 (0.24) | +3.8 [-15.5, +23.3] | 0.434 (0.62) |
+| Perlin vs i.i.d. | perlin(L=4) − gauss-iid | -0.059 [-0.101, -0.015] | 0.00988 (0.03) | +33.4 [+12.2, +54.1] | 0.0363 (0.15) |
+| Perlin vs MCMM reset | perlin(L=4) − reset | -0.065 [-0.102, -0.026] | 0.000938 (0.0038) | +21.2 [-6.4, +46.9] | 0.193 (0.58) |
 
 ## ala1-S: 7 known low-energy minima
 

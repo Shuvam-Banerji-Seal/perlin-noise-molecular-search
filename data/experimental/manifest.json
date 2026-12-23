@@ -121,12 +121,12 @@
  },
  "ibuprofen-crystal": {
   "file": "ibuprofen-crystal.sdf",
-  "id": "2202426",
+  "id": "2209438",
   "n_heavy": 15,
   "n_torsions": 4,
   "r_factor": 0.0385,
   "resolution_A": null,
-  "smiles": "CC(C)Cc1ccc([C@@H](C)C(=O)O)cc1",
+  "smiles": "CC(C)Cc1ccc([C@H](C)C(=O)O)cc1",
   "source": "COD"
  },
  "imatinib": {

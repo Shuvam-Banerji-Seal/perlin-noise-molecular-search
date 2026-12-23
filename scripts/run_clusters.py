@@ -20,6 +20,7 @@ from pathlib import Path  # noqa: E402
 import numpy as np  # noqa: E402
 from scipy.stats import wilcoxon  # noqa: E402
 
+from perlin_mole.ablation import _holm as holm  # noqa: E402
 from perlin_mole.clusters import KNOWN_GM, basin_hopping, load_known, write_known_minima  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,15 +54,6 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
     c = (p + z * z / (2 * n)) / den
     h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
     return max(0.0, c - h), min(1.0, c + h)
-
-
-def holm(ps):
-    order = np.argsort(ps)
-    m, adj, run = len(ps), [1.0] * len(ps), 0.0
-    for rank, i in enumerate(order):
-        run = max(run, min(1.0, (m - rank) * ps[i]))
-        adj[i] = run
-    return adj
 
 
 def analyse(runs: list[dict]) -> dict:

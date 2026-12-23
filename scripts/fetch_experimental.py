@@ -78,6 +78,17 @@ COD_TARGETS: dict[str, tuple[str, str]] = {
 }
 
 
+# Entries superseded by a published correction. COD 2202426 (Hansen et al. 2003, doi 10.1107/S160053680301451X)
+# lists the (R) enantiomer; the corrigendum (2006, doi 10.1107/S1600536806020575) deposits the inverted, (S)
+# coordinates as 2209438.
+COD_SUPERSEDED = {"2202426": "2209438"}
+# Stereochemistry the publication states, checked after extraction (the COD search templates carry none).
+COD_STEREO = {
+    "ibuprofen-crystal": "CC(C)Cc1ccc([C@H](C)C(=O)O)cc1",  # (S)-(+)-ibuprofen
+    "ketoprofen": "C[C@H](C(=O)O)c1cccc(C(=O)c2ccccc2)c1",  # dexketoprofen, (S)
+}
+
+
 def get(url: str, data: bytes | None = None, tries: int = 3) -> bytes:
     for k in range(tries):
         try:
@@ -324,6 +335,7 @@ def fetch_cod(manifest: dict) -> None:
             continue
         done = False
         for r, cod_id in cands[:6]:
+            cod_id = COD_SUPERSEDED.get(cod_id, cod_id)
             try:
                 cif = get(f"https://www.crystallography.net/cod/{cod_id}.cif").decode(errors="replace")
                 inst, status = cod_instance(cif, template)
@@ -337,6 +349,9 @@ def fetch_cod(manifest: dict) -> None:
                 print(f"COD  {name:16s} {cod_id}: stereo mismatch / mapping failed")
                 continue
             smiles, mol = got
+            if name in COD_STEREO and Chem.CanonSmiles(COD_STEREO[name]) != Chem.CanonSmiles(smiles):
+                print(f"COD  {name:16s} {cod_id}: not the published stereoisomer")
+                continue
             path = write_structure(OUT / f"{name}.sdf", mol, name)
             manifest[name] = {
                 "source": "COD",

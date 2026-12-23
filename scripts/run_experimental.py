@@ -19,7 +19,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from rdkit import Chem
 
-from perlin_mole.experimental import METHODS, best_alignment, evaluate, load_structure, save
+from perlin_mole.experimental import METHODS, aggregate, best_alignment, evaluate, load_structure, save
 from perlin_mole.search import SymmetryRMSD
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -294,15 +294,18 @@ def main() -> None:
     ap.add_argument("--jobs", type=int, default=10)
     ap.add_argument("--out", default=str(ROOT / "results" / "experimental"))
     ap.add_argument("--figures-only", action="store_true")
+    ap.add_argument("--only", default="", help="re-run these molecules and merge them into the saved results")
     a = ap.parse_args()
     out = Path(a.out)
     manifest = json.loads((DATA / "manifest.json").read_text())
     names = [n for n in a.molecules.split(",") if n in manifest]
 
     if not a.figures_only:
-        rep = evaluate({n: manifest[n] for n in names}, DATA, METHODS, a.seeds, a.steps, a.jobs)
+        only = [n for n in a.only.split(",") if n]
+        run_names = only or names
+        rep = evaluate({n: manifest[n] for n in run_names}, DATA, METHODS, a.seeds, a.steps, a.jobs)
         overlays = {}
-        for n in names:
+        for n in run_names:
             exp = load_structure(DATA / manifest[n]["file"], manifest[n]["smiles"])
             perms = SymmetryRMSD(Chem.MolFromSmiles(manifest[n]["smiles"])).perms
             overlays[n] = {"exp": exp}
@@ -310,6 +313,13 @@ def main() -> None:
                 rr = [r for r in rep["rows"] if r["molecule"] == n and r["method"] == m]
                 best = min(rr, key=lambda r: r["min_rmsd"])
                 overlays[n][m] = best_alignment(exp, best["best_match_xyz"], perms)
+        if only:
+            old = json.loads((out / "experimental.json").read_text())
+            rows = [r for r in old["rows"] if r["molecule"] not in only] + rep["rows"]
+            info = {n: (rep if n in only else old)["structures"][n] for n in old["structures"]}
+            rep = aggregate(rows, info, METHODS, a.seeds, a.steps)
+            with open(out / "overlays.pkl", "rb") as fh:
+                overlays = {**pickle.load(fh), **overlays}
         save(rep, out)
         with open(out / "overlays.pkl", "wb") as fh:
             pickle.dump(overlays, fh)
