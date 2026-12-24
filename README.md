@@ -14,6 +14,11 @@ idea. The key control is a Gaussian kick with **the same covariance** as the Per
 > slightly worse on two of the five molecules. No Perlin advantage was reproducible in any of 13 test suites, and
 > two exploratory signals in its favour **were not confirmed** on fresh seeds. In the tested settings the matched
 > Gaussian is the simpler and cheaper choice, and a new structured noise should be tested against one.
+>
+> **What did limit the search: rings.** Torsion moves change ring conformations only by accident. On 40 drug molecules with a
+> puckered ring that the study had not used before, carrying the current torsions over to a fresh ETKDG geometry in a quarter
+> of the steps raised the coverage of low-energy minima from **30% to 52%**, or from **42% to 55%** when both searches start from
+> the best of ten geometries (both P < 0.001). Perlin and matched Gaussian kicks were again equivalent there.
 
 Code and results for: S. Banerji Seal and V. R. K. Ganapathy, *Perlin Noise Does Not Beat Correlation-Matched
 Gaussian Noise in Molecular Structure Search* (IISER Kolkata, 2026; manuscript).
@@ -155,6 +160,7 @@ repeat budget times:
 | Test suite | Reference | Perlin − matched Gaussian |
 |---|---|---|
 | **Pre-specified equivalence test**, 5 molecules × 400 fresh seeds | exhaustive torsion grids | recall **−0.005**, 90% CI [−0.013, +0.004], margin ±0.02: equivalent on average. Restricted mean time to the global minimum +1.0 relaxations [−6.5, +8.4], margin ±25: equivalent. At equal wall-clock time −0.012 [−0.020, −0.003]: equivalence not shown, the difference favours the Gaussian |
+| **Pre-specified held-out test with ring moves**, 40 drug molecules with a puckered ring × 10 seeds | pooled low-energy minima | coverage **−0.004**, 90% CI [−0.013, +0.006], margin ±0.02: equivalent |
 | Flexible organics (decane, tetraglyme, Ac-(Ala)₃-NHMe, imatinib), σ = 30°/60°/120° | pooled low-energy minima | 28 comparisons; smallest Holm-adjusted P = 0.88; the only nominally significant differences favour the Gaussian |
 | 16-variant ablation, 5 molecules × 20 seeds | exhaustive torsion grids | recall +0.030 [−0.017, +0.077]; steps to global minimum −2 [−47, +42] |
 | 16 experimental X-ray conformations (PDB, COD) | experiment | min. RMSD −0.010 Å [−0.037, +0.017]; ETKDG embedding gets within 1 Å sooner than every basin-hopping proposal, mostly on molecules with puckered rings |
@@ -165,13 +171,51 @@ repeat budget times:
 | Perlin energy bias (A1) vs well-tempered metadynamics | exact free energy | metadynamics wins on speed and accuracy |
 | Re-judging with ANI-2x and DFT | ANI-2x energies; B3LYP-D3(BJ)/def2-TZVP | no Perlin advantage survives correction with ANI-2x targets; the most stable conformer of drug-like molecules depends on the energy model |
 
-Brackets are 95% intervals unless stated. Only the first row is a test of equivalence. The other rows find no significant
+Brackets are 95% intervals unless stated. Only the first two rows are tests of equivalence. The other rows find no significant
 advantage and bound it (`results/revision/contrasts.json`); they do not show that the two proposals are equal.
 
 <p align="center">
   <img src="figures/equivalence.png" width="88%" alt="Pre-specified equivalence test of Perlin noise against its matched Gaussian"><br>
   <em>The equivalence test. Grey bands: margins fixed before the runs. Thick lines: 90% intervals; thin lines: 95% intervals.</em>
 </p>
+
+### Ring moves on 60 held-out drug molecules
+
+| 40 molecules with a puckered ring | original search | with grafts | difference |
+|---|---|---|---|
+| Coverage of the pooled minima, one start (planned test) | 30% | 52% | +0.22 [+0.15, +0.29], P < 0.001 |
+| Same, fresh seeds | 31% | 54% | +0.23 [+0.17, +0.30], P < 0.001 |
+| Same, both start from the lowest of ten geometries | 42% | 55% | +0.13 [+0.09, +0.18], P < 0.001 |
+| Same, at equal CPU time | 41% | 48% | +0.07 [+0.03, +0.12], P = 0.027 |
+| Runs that find the pooled global minimum, one start | 46% | 76% | +0.30 [+0.19, +0.40], P < 0.001 |
+| Lowest energy of a run, DFT (B3LYP-D3(BJ)/def2-TZVP) | | | −1.3 kcal/mol [−2.0, −0.6], median −0.5 |
+
+On 20 molecules without a puckered ring the gain is +0.07 [−0.00, +0.14]. Ring moves are not new, and transferring torsions
+onto other ring conformers is also done by [Bouquet](https://github.com/ghutchis/bouquet); the point here is what they change
+in this search. In RDKit, only 28% of the isolated saturated six-membered rings of these molecules are chairs after relaxing a
+default ETKDG geometry; `useSmallRingTorsions = True` raises this to 57%.
+
+<p align="center">
+  <img src="figures/ringgraft.png" width="88%" alt="Ring moves on held-out drug molecules: coverage, time to the X-ray structure, gain per molecule, mechanism, better starts, other energy models"><br>
+  <em>Ring moves on held-out drug molecules (results/ringgraft/).</em>
+</p>
+
+```python
+from perlin_mole.grafting import run
+
+result = run(
+    "CN1CCN(CC1)c1ccccc1OC",
+    "gauss-corr",
+    seed=0,
+    n_steps=300,
+    rate=0.25,
+    kick=True,
+    n_starts=10,
+    small_rings=True,
+    strict=True,
+)
+energies = [e for e, xyz, step in result["minima"]]  # MMFF94, kcal/mol; result["full"]: all-atom coordinates
+```
 
 <p align="center">
   <img src="figures/ablation_forest.png" width="88%" alt="Ablation of Perlin-noise ingredients"><br>
@@ -200,12 +244,15 @@ src/perlin_mole/      the package
   landscape.py          formulation A: Perlin landscape over torsion space (cost, gradient decorrelation)
   bias2d.py             formulation A1: Perlin bias on the alanine-dipeptide surface vs metadynamics
   chem.py, search.py    molecules, torsions, MMFF94 judge; basin hopping and the symmetry-aware minima archive
+  grafting.py           basin hopping with ring moves (torsions grafted onto fresh ETKDG geometries)
+  ani_search.py         batched L-BFGS and basin hopping on the ANI-2x surface (GPU)
   benchmark.py, cli.py  equal-budget benchmark and the `perlin-mole` command
   ablation.py, validate.py, export.py   ground-truth scoring, ablation statistics, pooled discoveries
   experimental.py, isomers.py, conformational.py   experimental structures, isomers/enantiomers, gas-phase energies
   clusters.py, cartesian.py, rigid_mc.py           Lennard-Jones clusters, Cartesian kicks, unrelaxed MC
   ml_judge.py           ANI-2x judge (TorchANI)
 scripts/              one runner per test suite, the equivalence test (run_equivalence.py, analyse_equivalence.py),
+                      the ring-move experiments (*ringgraft*.py, fetch_heldout.py),
                       follow-up analyses (revision_analyses.py, measure_timing.py, record_provenance.py),
                       DFT (run_dft.py), figures, animations, reproduce.sh
 tests/                unit tests (noise lattice zeros/periodicity/analytic gradients, torsion edits, RMSD, ...)
@@ -224,10 +271,13 @@ docs/animations/      the animations above
   of the analysis code, taken before any result was analysed; `sha256sum -c` verifies them.
 - **`results/revision/`** holds the follow-up analyses: residual mismatch of the control, temporal correlation, paired
   LJ₃₈ tests, bounds and detectable effects for every suite, which reference minima a torsion search can reach, timings.
+- **`results/ringgraft/`** holds the ring-move experiments: the plan and three protocols, the tuning runs, the held-out test,
+  better starts, grid references, ANI-2x and DFT checks, and `NOTES.md` (what was changed or added after the runs).
+  `data/heldout/` has the 60 ligand structures and the record of their selection.
 - **Pre-registrations.** The plans of the confirmatory tests were written before the fresh seeds were run and are
   internal (not lodged with a registry): `results/clusters_confirm/PREREGISTRATION.md`,
-  `results/clusters_replication/PREREGISTRATION.md`, `results/lowT_confirm/PREREGISTRATION.md` and
-  `results/equivalence/PREREGISTRATION.md`.
+  `results/clusters_replication/PREREGISTRATION.md`, `results/lowT_confirm/PREREGISTRATION.md`,
+  `results/equivalence/PREREGISTRATION.md` and `results/ringgraft/PREREGISTRATION.md`.
 - **`results/discoveries/sdf/`** has every low-energy MMFF94 minimum found, pooled over all runs and the
   exhaustive grids. These SDF files are also the geometries judged by DFT.
 - **`results/validation/` and `results/isomers/grids/`** hold the exhaustive torsion-grid references.
@@ -237,7 +287,8 @@ docs/animations/      the animations above
   - D3: def2-TZVP single points for the candidates preferred by each judge.
 - **Large raw files.** The 13 raw per-run files of 10 MB or more (`raw.pkl` and the full tetraglyme grid, 0.8 GB
   in total) are assets of the [v1.0.0 release](https://github.com/Shuvam-Banerji-Seal/perlin-noise-molecular-search/releases/tag/v1.0.0).
-  `bash scripts/fetch_raw_results.sh` downloads them and checks them against `results/RAW_RESULTS.sha256`.
+  The raw runs of the ring-move experiments (5 files, listed in `results/RAW_RESULTS_v1.1.0.sha256`) are assets of v1.1.0.
+  `bash scripts/fetch_raw_results.sh` downloads all of them and checks them against the checksum files.
 - **`data/experimental/`.** The manifest gives each structure's PDB or COD identifier, resolution or R
   factor, and SMILES; `provenance.json` gives the exact ligand copy, alternate location, occupancy and coordinate version.
   Since v1.1.0 the (S)-ibuprofen crystal uses the coordinates of the published corrigendum (COD 2209438); the original
@@ -246,7 +297,7 @@ docs/animations/      the animations above
 
 ## Reproducing everything
 
-`bash scripts/reproduce.sh` regenerates every result and figure from scratch. It takes about 12–14 h on a
+`bash scripts/reproduce.sh` regenerates every result and figure from scratch. It takes about 18–20 h on a
 24-core node with one NVIDIA A100, and every step uses all cores. Single suites:
 
 | Suite | Command |
@@ -257,6 +308,7 @@ docs/animations/      the animations above
 | Isomers and enantiomers | `uv run python scripts/run_isomers.py conformational enantiomers diastereomers constitutional --seeds 10 --steps 300` |
 | Lennard-Jones clusters | `uv run python scripts/run_clusters.py --jobs $(nproc) --seeds 30` |
 | Equivalence test (pre-specified) | `uv run python scripts/run_equivalence.py run $(nproc) && uv run python scripts/measure_timing.py && uv run python scripts/revision_analyses.py && uv run python scripts/analyse_equivalence.py` (resumes from the shipped `runs.pkl`; move it away to run from scratch; the analyses need `scripts/fetch_raw_results.sh` first) |
+| Ring moves, held-out test and controls (pre-specified) | `uv run python scripts/run_ringgraft.py confirm && uv run python scripts/analyse_ringgraft.py confirm && uv run python scripts/run_ringgraft_starts.py run && uv run python scripts/run_ringgraft_starts.py analyse`; GPU part: `scripts/run_ringgraft_gpu.py search`, `judge`, `dft`, `analyse` |
 | LJ₃₈ confirmation (pre-registered) | `uv run python scripts/run_lj38_confirm.py $(nproc)` |
 | Regime hunt, temperature, Cartesian, 2-D bias | `./scripts/run_hunt.sh`, `scripts/run_hunt_kt.py`, `scripts/run_cartesian.py`, `scripts/run_bias2d.py` |
 | ANI-2x judge (GPU) | `uv run --extra gpu --extra plot python scripts/run_ml_judge.py` |
@@ -281,10 +333,13 @@ method).
 
 - Pre-specified equivalence test on fresh seeds (`results/equivalence/`).
 - Exact covariance kernel, a Gaussian control for the drifting field that matches all time lags, an adaptive Gaussian.
+- Ring moves tested on 60 held-out drug molecules, with better starts, grid references, ANI-2x and DFT as controls
+  (`results/ringgraft/`, `perlin_mole.grafting`).
 - Paired statistics: intervals that resample seeds within molecules, McNemar tests, detectable effects.
 - Accessibility of the reference minima, end-to-end timings, provenance of every experimental structure.
 - Corrected (S)-ibuprofen reference structure; no pooled result changed at the quoted precision.
-- The raw result files of v1.0.0 are unchanged and stay with that release.
+- The raw result files of v1.0.0 are unchanged and stay with that release; the raw runs of the ring-move experiments are
+  assets of v1.1.0.
 
 ## Citation
 

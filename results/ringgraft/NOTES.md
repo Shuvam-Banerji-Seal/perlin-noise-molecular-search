@@ -1,0 +1,14 @@
+# Changes after the held-out runs
+
+* `src/perlin_mole/grafting.py`: a docstring said that arms which differ only in the graft rate see the same kicks. That holds
+  only until their acceptance tests first differ, because kicks and acceptance tests share a random stream. The docstring was
+  corrected; no code was changed. The file as it was during the runs, with the checksum in `PLAN.sha256`, is
+  `frozen/grafting.py.txt`.
+* `checks.json` (mechanism, sensitivity, restarts, recount) and `grid.json` are not part of the plan of the held-out test. The checks were
+  written after its result was known. The grid run was planned before (PROTOCOL_GRID.md).
+* `starts.json` (PROTOCOL_STARTS.md) answers a question raised by an exploratory look at the held-out runs: is the gain only the
+  repair of a bad start? `grafting.py` and `chem.py` got new options for it (several starts, small-ring terms, a guard that
+  sees E/Z and ring isomers). With the options off they reproduce the stored held-out runs. The protocol says that 149 stored
+  minima were wrong isomers; the correct count is 158. `chairs.json` counts chair conformations in ETKDG geometries.
+* `gpu_checks.json`: convergence of the ANI-2x search and comparisons with ETKDG that were not in the plan.
+* `frozen/` holds `grafting.py` and `chem.py` as they were during the held-out runs (checksums in `PLAN.sha256`).

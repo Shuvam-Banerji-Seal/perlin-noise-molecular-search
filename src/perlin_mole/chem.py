@@ -141,16 +141,33 @@ class TorsionSystem:
         status = ff.Minimize(maxIts=self.max_iters)
         return self.coords(), ff.CalcEnergy(), status == 0
 
-    def embed_random(self, seed: int) -> np.ndarray:
-        """A fresh ETKDG geometry (the standard independent-sampling baseline)."""
+    def embed_random(self, seed: int, small_rings: bool = False) -> np.ndarray:
+        """A fresh ETKDG geometry (the standard independent-sampling baseline).
+
+        ``small_rings`` adds the torsion preferences of small rings, which RDKit leaves off by default. Without them
+        saturated six-membered rings often come out as twist-boats.
+        """
         work = Chem.Mol(self.mol)
         params = AllChem.ETKDGv3()
         params.randomSeed = int(seed)
+        params.useSmallRingTorsions = small_rings
         if AllChem.EmbedMolecule(work, params) != 0:
             params.useRandomCoords = True
             if AllChem.EmbedMolecule(work, params) != 0:
                 raise RuntimeError("embedding failed")
         return work.GetConformer().GetPositions()
+
+    def graft(self, xyz: np.ndarray, seed: int, small_rings: bool = False) -> np.ndarray:
+        """The torsions of ``xyz`` on a fresh ETKDG geometry.
+
+        Keeps every searched torsion and redraws what a torsion move cannot change: ring conformations, polar
+        hydrogens, methyl rotors and invertible nitrogens.
+        """
+        values = self.torsion_values(xyz)
+        conf = self._load(self.embed_random(seed, small_rings))
+        for t, v in zip(self.torsions, values, strict=True):
+            rdMolTransforms.SetDihedralRad(conf, *t, float(v))
+        return conf.GetPositions()
 
     def dof_coordinates(self, dim: int = 3) -> np.ndarray:
         """Place each torsion in R^dim so Euclidean distance ~ topological distance (bonds)."""

@@ -11,6 +11,12 @@ wheels/
 
 # Large raw result files (>= 10 MB): GitHub release assets, fetched by scripts/fetch_raw_results.sh
 results/ablation/raw.pkl
+results/ringgraft/confirm.pkl
+results/ringgraft/confirm_full.pkl
+results/ringgraft/dev.pkl
+results/ringgraft/starts.pkl
+results/ringgraft/ani_search_state.pkl
+release_assets/
 results/cartesian/raw.pkl
 results/hunt/kT0.3/raw.pkl
 results/hunt/kT3/raw.pkl

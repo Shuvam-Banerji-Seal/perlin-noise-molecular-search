@@ -1,0 +1,12 @@
+{
+ "arms": {
+  "etkdg": ["etkdg", 0.0, false, 1.0],
+  "plain": ["gauss-corr", 0.0, false, 1.0],
+  "graft": ["gauss-corr", 0.25, true, 1.0],
+  "mix": ["gauss-corr", 0.25, false, 0.0],
+  "both": ["gauss-corr", 0.25, true, 0.5],
+  "graft-perlin": ["perlin", 0.25, true, 1.0]
+ },
+ "first_seed": 100,
+ "seeds": 10
+}

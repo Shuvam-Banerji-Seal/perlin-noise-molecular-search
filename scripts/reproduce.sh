@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Regenerate every result and figure of the study from scratch. Uses all cores.
-# On a 24-core node + one A100: roughly 12-14 h in total (MMFF relaxations dominate; the tetraglyme grid is
+# On a 24-core node + one A100: roughly 18-20 h in total (MMFF relaxations dominate; the tetraglyme grid is
 # 531k relaxations; the LJ38 confirmation/replication is ~50 CPU-h; DFT ~1-2 GPU-h).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -62,6 +62,21 @@ uv run python scripts/measure_timing.py                  # end-to-end cost of th
 uv run python scripts/revision_analyses.py               # covariance, temporal, paired, accessibility analyses
 uv run python scripts/analyse_equivalence.py
 uv run --with gemmi python scripts/record_provenance.py  # exact ligand copies and coordinate versions
+
+# held-out test of ring moves (plan: results/ringgraft/PREREGISTRATION.md); about 75 CPU-h, plus 4-5 h on the GPU
+# (the 60 drug molecules are in data/heldout; scripts/fetch_heldout.py selected them, a later database may differ)
+uv run python scripts/run_ringgraft.py dev                   # tuning on molecules used before
+uv run python scripts/analyse_ringgraft.py dev
+uv run python scripts/run_ringgraft.py confirm
+uv run python scripts/analyse_ringgraft.py confirm
+uv run python scripts/ringgraft_checks.py                    # mechanism, sensitivity, recount
+uv run python scripts/ringgraft_checks.py chairs
+uv run python scripts/run_ringgraft_grid.py run && uv run python scripts/run_ringgraft_grid.py analyse
+uv run python scripts/run_ringgraft_starts.py run && uv run python scripts/run_ringgraft_starts.py analyse   # better starts
+for part in search judge dft analyse; do
+  uv run --extra gpu --extra dft python scripts/run_ringgraft_gpu.py "$part"
+done
+uv run --extra gpu python scripts/ringgraft_gpu_checks.py
 
 # figures and animations from the saved results
 uv run --extra plot python scripts/make_figures.py

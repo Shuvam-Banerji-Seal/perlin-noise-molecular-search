@@ -951,6 +951,122 @@ def fig_equivalence() -> None:
     save(fig, "equivalence")
 
 
+def fig_ringgraft(phase: str = "confirm", summary: Path | None = None) -> None:
+    """Ring moves on held-out molecules: progress, time to experiment, gains, mechanism, starts, other judges."""
+    folder = RES / "ringgraft"
+    summary = summary or folder / "confirm.json"
+    if not (summary.exists() and (folder / f"{phase}.pkl").exists()):
+        print("skip ringgraft")
+        return
+    q = json.loads(summary.read_text())
+    arms = {  # colour, line style, name
+        "graft": ("#1b9e77", "-", "grafts"),
+        "mix": ("#d95f02", "-", "fresh geometries"),
+        "plain": (C_GCORR, "-", "original search"),
+        "etkdg": (C_ETKDG, "--", "ETKDG alone"),
+    }
+    first: dict = {}  # step of the first minimum within 1 A of experiment
+    with open(folder / f"{phase}.pkl", "rb") as fh:
+        while True:
+            try:
+                r = pickle.load(fh)
+            except EOFError:
+                break
+            near = r["step"][r["rmsd"] <= 1.0]
+            first.setdefault(r["key"][1], {}).setdefault(r["key"][0], []).append(near.min() if near.size else np.inf)
+    fig, axes = plt.subplots(2, 3, figsize=(7.4, 4.6), gridspec_kw={"hspace": 0.5, "wspace": 0.48})
+    ax = axes[0, 0]
+    x = np.arange(0, 301, 10)
+    for a, (c, ls, name) in arms.items():
+        ax.plot(x, q["arms"]["puckered"][a]["curve"], color=c, ls=ls, lw=1.5, label=name)
+    ax.set(xlabel="MMFF94 relaxations", ylabel="coverage of pooled minima", xlim=(0, 300), ylim=(0, None))
+    ax.set_title("(a) low-energy minima")
+    ax = axes[0, 1]
+    x = np.arange(301)
+    for a, (c, ls, name) in arms.items():
+        if a in first:
+            y = np.mean([[np.mean(np.array(first[a][m]) <= s) for s in x] for m in q["puckered"]], axis=0)
+            ax.step(x, y, where="post", color=c, ls=ls, lw=1.5, label=name)
+    ax.set(xlabel="MMFF94 relaxations", ylabel="runs within 1 \u00c5 of experiment", xlim=(0, 300), ylim=(0, 1))
+    ax.set_title("(b) X-ray structure found")
+    ax.legend(frameon=False, loc="lower right", fontsize=6.6, handlelength=2.2)
+    ax = axes[0, 2]
+    ax.axhline(0, color="0.55", lw=0.7)
+    left = 0
+    for group, face in (("puckered", True), ("flat", False)):
+        d = sorted(q["all_contrasts"][f"graft|plain|{group}"]["coverage"]["per_molecule"].values(), reverse=True)
+        xs = left + np.arange(len(d))
+        c = arms["graft"][0]
+        ax.vlines(xs, 0, d, color=c, lw=0.8, alpha=0.6)
+        ax.plot(xs, d, "o", ms=3.8, mfc=c if face else "w", mec=c, mew=0.9)
+        name = "puckered ring" if face else "without"
+        ax.text(
+            xs.mean(),
+            1.0,
+            f"{name}\nmean {np.mean(d):+.2f}".replace("-", "\u2212"),
+            ha="center",
+            va="top",
+            fontsize=6.6,
+            transform=ax.get_xaxis_transform(),
+        )
+        left += len(d) + 3
+    lo, hi = ax.get_ylim()
+    ax.set_ylim(lo, hi + 0.25 * (hi - lo))
+    ax.set_xticks([])
+    ax.spines["bottom"].set_visible(False)
+    ax.set_xlabel("held-out molecules, sorted")
+    ax.set_ylabel("coverage: grafts $-$ original")
+    ax.set_title("(c) gain per molecule")
+    ax = axes[1, 0]
+    mech = json.loads((folder / "checks.json").read_text())["mechanism"]
+    order = ("plain", "graft", "mix", "etkdg")
+    for k, c in enumerate(("same", "ring")):
+        for i, a in enumerate(order):
+            v = mech[c]["coverage"][a]
+            pos = k * 5 + i
+            ax.bar(pos, v, 0.82, color=arms[a][0])
+            ax.text(pos, v + 0.012, f"{100 * v:.0f}", ha="center", va="bottom", fontsize=6.4)
+    names = [
+        f"as at the start\n({100 * mech['same']['share']:.0f}%)",
+        f"different\n({100 * mech['ring']['share']:.0f}%)",
+    ]
+    ax.set_xticks([1.5, 6.5], names)
+    ax.tick_params(axis="x", length=0)
+    ax.set(ylim=(0, 0.75), ylabel="coverage (labels: %)", xlabel="ring of the minimum (share)")
+    ax.set_title("(d) which minima are gained")
+    st = json.loads((folder / "starts.json").read_text())["arms"]
+    ax = axes[1, 1]
+    for k, end in enumerate(("", "-10", "-10sr")):
+        for i, a in enumerate(("plain", "graft")):
+            v = st[a + end]["coverage"]
+            pos = k * 2.7 + i
+            ax.bar(pos, v, 0.82, color=arms[a][0])
+            ax.text(pos, v + 0.012, f"{100 * v:.0f}", ha="center", va="bottom", fontsize=6.4)
+    ax.set_xticks([0.5, 3.2, 5.9], ["one", "best\nof ten", "best of ten,\nring terms"], fontsize=6.6)
+    ax.tick_params(axis="x", length=0)
+    ax.set(ylim=(0, 0.75), ylabel="coverage (labels: %)", xlabel="starting geometry")
+    ax.set_title("(e) better starts")
+    ax = axes[1, 2]
+    ax.axhline(0, color="0.55", lw=0.7)
+    g, left = json.loads((folder / "gpu.json").read_text()), 0
+    for part, name in (("ani_judge", "ANI-2x"), ("dft", "DFT")):
+        d = np.sort([v for t in g[part]["tests"] if t["a"] == "graft" for v in t["per_molecule"].values()])
+        xs = left + np.arange(len(d))
+        ax.vlines(xs, 0, d, color=arms["graft"][0], lw=0.8, alpha=0.6)
+        ax.plot(xs, d, "o", ms=2.8, color=arms["graft"][0])
+        label = f"{name}\nmedian " + f"{np.median(d):+.1f}".replace("-", "\u2212")
+        ax.text(xs.mean(), 1.0, label, ha="center", va="top", fontsize=6.6, transform=ax.get_xaxis_transform())
+        left += len(d) + 5
+    lo, hi = ax.get_ylim()
+    ax.set_ylim(lo, hi + 0.22 * (hi - lo))
+    ax.set_xticks([])
+    ax.spines["bottom"].set_visible(False)
+    ax.set_xlabel("held-out molecules, sorted")
+    ax.set_ylabel("grafts $-$ original (kcal mol$^{-1}$)")
+    ax.set_title("(f) lowest energy, other models")
+    save(fig, "ringgraft")
+
+
 def fig_dft_main() -> None:
     """Scientific Reports Fig. 7: (a) predicted vs experimental conformational energies for three judges;
     (b) def2-TZVP single-point energy of each judge's lowest minimum relative to the lowest evaluated candidate."""
@@ -1480,6 +1596,7 @@ if __name__ == "__main__":
         "toc": fig_toc,
         "dft_main": fig_dft_main,
         "equivalence": fig_equivalence,
+        "ringgraft": fig_ringgraft,
     }
     for k, f in jobs.items():
         if not which or k in which:

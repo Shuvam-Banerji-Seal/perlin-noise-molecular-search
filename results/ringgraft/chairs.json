@@ -1,0 +1,129 @@
+{
+ "molecules": 17,
+ "rings": 19,
+ "embeddings": 100,
+ "lowest": 0.9411764705882353,
+ "default": 0.27725490196078434,
+ "small_rings": 0.5664705882352942,
+ "per_molecule": [
+  {
+   "molecule": "1E8",
+   "rings": 1,
+   "lowest": 1.0,
+   "default": 0.18,
+   "small_rings": 0.77
+  },
+  {
+   "molecule": "7OQ",
+   "rings": 1,
+   "lowest": 1.0,
+   "default": 0.49,
+   "small_rings": 1.0
+  },
+  {
+   "molecule": "TOY",
+   "rings": 3,
+   "lowest": 1.0,
+   "default": 0.30333333333333334,
+   "small_rings": 1.0
+  },
+  {
+   "molecule": "3QB",
+   "rings": 1,
+   "lowest": 1.0,
+   "default": 0.35,
+   "small_rings": 0.94
+  },
+  {
+   "molecule": "HWL",
+   "rings": 1,
+   "lowest": 1.0,
+   "default": 0.22,
+   "small_rings": 0.27
+  },
+  {
+   "molecule": "CPF",
+   "rings": 1,
+   "lowest": 1.0,
+   "default": 0.29,
+   "small_rings": 0.39
+  },
+  {
+   "molecule": "DM2",
+   "rings": 1,
+   "lowest": 1.0,
+   "default": 0.19,
+   "small_rings": 1.0
+  },
+  {
+   "molecule": "0XZ",
+   "rings": 1,
+   "lowest": 1.0,
+   "default": 0.29,
+   "small_rings": 0.35
+  },
+  {
+   "molecule": "GG2",
+   "rings": 1,
+   "lowest": 0.0,
+   "default": 0.0,
+   "small_rings": 0.0
+  },
+  {
+   "molecule": "C87",
+   "rings": 1,
+   "lowest": 1.0,
+   "default": 0.37,
+   "small_rings": 0.3
+  },
+  {
+   "molecule": "3E8",
+   "rings": 1,
+   "lowest": 1.0,
+   "default": 0.3,
+   "small_rings": 0.35
+  },
+  {
+   "molecule": "Q4J",
+   "rings": 1,
+   "lowest": 1.0,
+   "default": 0.12,
+   "small_rings": 1.0
+  },
+  {
+   "molecule": "2HB",
+   "rings": 1,
+   "lowest": 1.0,
+   "default": 0.42,
+   "small_rings": 0.45
+  },
+  {
+   "molecule": "YG7",
+   "rings": 1,
+   "lowest": 1.0,
+   "default": 0.35,
+   "small_rings": 0.33
+  },
+  {
+   "molecule": "7OU",
+   "rings": 1,
+   "lowest": 1.0,
+   "default": 0.4,
+   "small_rings": 1.0
+  },
+  {
+   "molecule": "VDN",
+   "rings": 1,
+   "lowest": 1.0,
+   "default": 0.21,
+   "small_rings": 0.22
+  },
+  {
+   "molecule": "TFP",
+   "rings": 1,
+   "lowest": 1.0,
+   "default": 0.23,
+   "small_rings": 0.26
+  }
+ ]
+}

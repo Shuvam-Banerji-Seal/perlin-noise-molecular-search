@@ -1,0 +1,6 @@
+8c94b0e7dfc4f899e57e9d6c130a1fd3e9c90f9d9d50af1492d1d9b619278ee1  results/ringgraft/PROTOCOL_STARTS.md
+3865d0d4d7ed507fa1f879bbacf536c59c824c294e5b54a8aee6c6fafa3cc2f9  scripts/run_ringgraft_starts.py
+4401afdd03082b7a958495eef3923dcfc780c06f6bbe6d7075ae2b7f5db44ffa  src/perlin_mole/grafting.py
+01fed9957b9063f0ecb3c6f81edcce8238718f288177bd041c68d9ae983d50c1  src/perlin_mole/chem.py
+0d19ff43a050b4de371cd6709d88027538f0a8538a46d8759c8b7f61700b980c  scripts/analyse_ringgraft.py
+# frozen 2026-12-23T23:10:14Z
