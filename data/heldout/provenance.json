@@ -1,0 +1,1418 @@
+{
+ "A1JJR": {
+  "source": "PDB",
+  "id": "9RUZ",
+  "comp_id": "A1JJR",
+  "chain": "A",
+  "residue": 303,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 32.17413783895558,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.0 (2026-07-15)",
+  "stereocentres": ""
+ },
+ "A1IVL": {
+  "source": "PDB",
+  "id": "9HJW",
+  "comp_id": "A1IVL",
+  "chain": "A",
+  "residue": 402,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 50.79863686995073,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.2 (2025-12-03)",
+  "stereocentres": ""
+ },
+ "JQ9": {
+  "source": "PDB",
+  "id": "8RW0",
+  "comp_id": "JQ9",
+  "chain": "A",
+  "residue": 1201,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 28.23392837388175,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.0 (2025-01-08)",
+  "stereocentres": ""
+ },
+ "1E8": {
+  "source": "PDB",
+  "id": "5P9I",
+  "comp_id": "1E8",
+  "chain": "A",
+  "residue": 701,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 15.553333369168369,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.3 (2024-05-22)",
+  "stereocentres": "R"
+ },
+ "P0T": {
+  "source": "PDB",
+  "id": "7TE8",
+  "comp_id": "P0T",
+  "chain": "C",
+  "residue": 201,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 21.793043551237687,
+  "copies_in_entry": 2,
+  "other_copies": [
+   {
+    "chain": "D",
+    "residue": 201,
+    "altlocs": []
+   }
+  ],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.4 (2024-11-13)",
+  "stereocentres": "RR"
+ },
+ "AV9": {
+  "source": "PDB",
+  "id": "4ASE",
+  "comp_id": "AV9",
+  "chain": "A",
+  "residue": 3169,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 30.413749992847443,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.3 (2023-12-20)",
+  "stereocentres": ""
+ },
+ "7OQ": {
+  "source": "PDB",
+  "id": "7VL6",
+  "comp_id": "7OQ",
+  "chain": "A",
+  "residue": 801,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 24.10863178654721,
+  "copies_in_entry": 2,
+  "other_copies": [
+   {
+    "chain": "B",
+    "residue": 802,
+    "altlocs": []
+   }
+  ],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.1 (2024-05-29)",
+  "stereocentres": "RSRSS"
+ },
+ "LYA": {
+  "source": "PDB",
+  "id": "2X9G",
+  "comp_id": "LYA",
+  "chain": "A",
+  "residue": 1270,
+  "altlocs_in_residue": [
+   "A",
+   "B"
+  ],
+  "altloc_used": [
+   "A"
+  ],
+  "occupancy": [
+   0.5699999928474426,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 16.19483873921056,
+  "copies_in_entry": 4,
+  "other_copies": [
+   {
+    "chain": "B",
+    "residue": 1270,
+    "altlocs": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "chain": "C",
+    "residue": 1270,
+    "altlocs": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "chain": "D",
+    "residue": 1270,
+    "altlocs": [
+     "A",
+     "B"
+    ]
+   }
+  ],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.3 (2024-05-08)",
+  "stereocentres": "S"
+ },
+ "ZMR": {
+  "source": "PDB",
+  "id": "6HCX",
+  "comp_id": "ZMR",
+  "chain": "A",
+  "residue": 519,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 10.394782729770826,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "2.2 (2024-11-13)",
+  "stereocentres": "RRRRS"
+ },
+ "F5A": {
+  "source": "PDB",
+  "id": "7BQ0",
+  "comp_id": "F5A",
+  "chain": "A",
+  "residue": 501,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 31.71499997919256,
+  "copies_in_entry": 4,
+  "other_copies": [
+   {
+    "chain": "A",
+    "residue": 502,
+    "altlocs": []
+   },
+   {
+    "chain": "C",
+    "residue": 501,
+    "altlocs": []
+   },
+   {
+    "chain": "C",
+    "residue": 502,
+    "altlocs": []
+   }
+  ],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.2 (2023-11-29)",
+  "stereocentres": ""
+ },
+ "JMS": {
+  "source": "PDB",
+  "id": "4N6P",
+  "comp_id": "JMS",
+  "chain": "A",
+  "residue": 713,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 35.322105407714844,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "2.2 (2024-10-30)",
+  "stereocentres": ""
+ },
+ "SHH": {
+  "source": "PDB",
+  "id": "5EEI",
+  "comp_id": "SHH",
+  "chain": "A",
+  "residue": 2004,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 20.582631562885485,
+  "copies_in_entry": 2,
+  "other_copies": [
+   {
+    "chain": "B",
+    "residue": 801,
+    "altlocs": []
+   }
+  ],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.5 (2023-09-27)",
+  "stereocentres": ""
+ },
+ "TLT": {
+  "source": "PDB",
+  "id": "3S3G",
+  "comp_id": "TLT",
+  "chain": "A",
+  "residue": 317,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 23.9405262093795,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.1 (2023-11-01)",
+  "stereocentres": ""
+ },
+ "7KD": {
+  "source": "PDB",
+  "id": "5MAH",
+  "comp_id": "7KD",
+  "chain": "A",
+  "residue": 401,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 35.66114278520857,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.3 (2024-11-06)",
+  "stereocentres": ""
+ },
+ "TOP": {
+  "source": "PDB",
+  "id": "4KM2",
+  "comp_id": "TOP",
+  "chain": "A",
+  "residue": 202,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 8.43523815699986,
+  "copies_in_entry": 2,
+  "other_copies": [
+   {
+    "chain": "B",
+    "residue": 202,
+    "altlocs": []
+   }
+  ],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.3 (2024-02-28)",
+  "stereocentres": ""
+ },
+ "LOC": {
+  "source": "PDB",
+  "id": "6AJZ",
+  "comp_id": "LOC",
+  "chain": "A",
+  "residue": 200,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 24.704137933665308,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.1 (2024-03-27)",
+  "stereocentres": "S"
+ },
+ "BZ1": {
+  "source": "PDB",
+  "id": "4M2V",
+  "comp_id": "BZ1",
+  "chain": "A",
+  "residue": 302,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   0.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [
+   "O2",
+   "O5"
+  ],
+  "mean_B": 17.391304285629936,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.2 (2024-02-28)",
+  "stereocentres": "R"
+ },
+ "EZL": {
+  "source": "PDB",
+  "id": "6QL2",
+  "comp_id": "EZL",
+  "chain": "A",
+  "residue": 306,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 13.281250059604645,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "2.0 (2024-01-24)",
+  "stereocentres": ""
+ },
+ "TOY": {
+  "source": "PDB",
+  "id": "6NP4",
+  "comp_id": "TOY",
+  "chain": "A",
+  "residue": 301,
+  "altlocs_in_residue": [
+   "A",
+   "B"
+  ],
+  "altloc_used": [
+   "A"
+  ],
+  "occupancy": [
+   0.6100000143051147,
+   0.6100000143051147
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 19.6387500166893,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.2 (2023-10-11)",
+  "stereocentres": "RRRSSSRSSRRSRS"
+ },
+ "CC9": {
+  "source": "PDB",
+  "id": "9VOD",
+  "comp_id": "CC9",
+  "chain": "A",
+  "residue": 201,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 43.822222250479236,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.1 (2026-07-22)",
+  "stereocentres": ""
+ },
+ "ZOM": {
+  "source": "PDB",
+  "id": "4JQ3",
+  "comp_id": "ZOM",
+  "chain": "A",
+  "residue": 401,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 48.452000045776366,
+  "copies_in_entry": 2,
+  "other_copies": [
+   {
+    "chain": "B",
+    "residue": 401,
+    "altlocs": []
+   }
+  ],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.2 (2024-04-03)",
+  "stereocentres": ""
+ },
+ "3QB": {
+  "source": "PDB",
+  "id": "4WH5",
+  "comp_id": "3QB",
+  "chain": "A",
+  "residue": 204,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 28.22740717287417,
+  "copies_in_entry": 2,
+  "other_copies": [
+   {
+    "chain": "B",
+    "residue": 203,
+    "altlocs": []
+   }
+  ],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.3 (2024-10-09)",
+  "stereocentres": "RSRRRRSRR"
+ },
+ "ZOL": {
+  "source": "PDB",
+  "id": "8A7C",
+  "comp_id": "ZOL",
+  "chain": "A",
+  "residue": 507,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 11.175625026226044,
+  "copies_in_entry": 2,
+  "other_copies": [
+   {
+    "chain": "B",
+    "residue": 505,
+    "altlocs": []
+   }
+  ],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.3 (2024-02-07)",
+  "stereocentres": ""
+ },
+ "THH": {
+  "source": "PDB",
+  "id": "6SK4",
+  "comp_id": "THH",
+  "chain": "A",
+  "residue": 901,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 21.229090835108902,
+  "copies_in_entry": 4,
+  "other_copies": [
+   {
+    "chain": "B",
+    "residue": 901,
+    "altlocs": []
+   },
+   {
+    "chain": "C",
+    "residue": 901,
+    "altlocs": []
+   },
+   {
+    "chain": "D",
+    "residue": 901,
+    "altlocs": []
+   }
+  ],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.3 (2024-01-24)",
+  "stereocentres": "SS"
+ },
+ "4KO": {
+  "source": "PDB",
+  "id": "4KOS",
+  "comp_id": "4KO",
+  "chain": "A",
+  "residue": 201,
+  "altlocs_in_residue": [
+   "A"
+  ],
+  "altloc_used": [
+   "A"
+  ],
+  "occupancy": [
+   0.800000011920929,
+   0.800000011920929
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 22.054000186920167,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.4 (2023-09-20)",
+  "stereocentres": "SR"
+ },
+ "A1AAC": {
+  "source": "PDB",
+  "id": "8VB5",
+  "comp_id": "A1AAC",
+  "chain": "A",
+  "residue": 1101,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 17.327222373750473,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.0 (2024-12-18)",
+  "stereocentres": ""
+ },
+ "RLT": {
+  "source": "PDB",
+  "id": "4MDA",
+  "comp_id": "RLT",
+  "chain": "A",
+  "residue": 403,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 25.011874794960022,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.4 (2023-09-20)",
+  "stereocentres": ""
+ },
+ "TLF": {
+  "source": "PDB",
+  "id": "7G08",
+  "comp_id": "TLF",
+  "chain": "A",
+  "residue": 201,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 17.473333252800835,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.3 (2025-08-13)",
+  "stereocentres": ""
+ },
+ "O6P": {
+  "source": "PDB",
+  "id": "6P9C",
+  "comp_id": "O6P",
+  "chain": "A",
+  "residue": 302,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   0.8700000047683716,
+   0.8700000047683716
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 38.98851860894097,
+  "copies_in_entry": 2,
+  "other_copies": [
+   {
+    "chain": "B",
+    "residue": 302,
+    "altlocs": []
+   }
+  ],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.2 (2024-10-23)",
+  "stereocentres": "RSSSRS"
+ },
+ "BS4": {
+  "source": "PDB",
+  "id": "3RCF",
+  "comp_id": "BS4",
+  "chain": "A",
+  "residue": 1,
+  "altlocs_in_residue": [
+   "A"
+  ],
+  "altloc_used": [
+   "A"
+  ],
+  "occupancy": [
+   0.5,
+   0.5
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 7.328421065681859,
+  "copies_in_entry": 2,
+  "other_copies": [
+   {
+    "chain": "A",
+    "residue": 208,
+    "altlocs": [
+     "A"
+    ]
+   }
+  ],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.3 (2023-09-13)",
+  "stereocentres": ""
+ },
+ "D95": {
+  "source": "PDB",
+  "id": "6FGC",
+  "comp_id": "D95",
+  "chain": "A",
+  "residue": 816,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 35.71370357937283,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.3 (2024-01-17)",
+  "stereocentres": "RSRRSRSR"
+ },
+ "HWL": {
+  "source": "PDB",
+  "id": "7E4A",
+  "comp_id": "HWL",
+  "chain": "A",
+  "residue": 205,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 18.21413799812054,
+  "copies_in_entry": 2,
+  "other_copies": [
+   {
+    "chain": "C",
+    "residue": 204,
+    "altlocs": []
+   }
+  ],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.2 (2023-11-29)",
+  "stereocentres": ""
+ },
+ "TE9": {
+  "source": "PDB",
+  "id": "8QMB",
+  "comp_id": "TE9",
+  "chain": "F",
+  "residue": 101,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 37.17986672719319,
+  "copies_in_entry": 2,
+  "other_copies": [
+   {
+    "chain": "H",
+    "residue": 101,
+    "altlocs": []
+   }
+  ],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.1 (2025-07-23)",
+  "stereocentres": ""
+ },
+ "ETS": {
+  "source": "PDB",
+  "id": "1CIL",
+  "comp_id": "ETS",
+  "chain": "A",
+  "residue": 263,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 8.231052574358488,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.3 (2024-02-07)",
+  "stereocentres": "SS"
+ },
+ "CPF": {
+  "source": "PDB",
+  "id": "4BVV",
+  "comp_id": "CPF",
+  "chain": "A",
+  "residue": 1081,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 9.148333231608072,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.2 (2024-10-23)",
+  "stereocentres": ""
+ },
+ "XQQ": {
+  "source": "PDB",
+  "id": "8FD9",
+  "comp_id": "XQQ",
+  "chain": "A",
+  "residue": 801,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 16.421932438441686,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0001,
+  "coordinate_version": "2.2 (2024-11-20)",
+  "stereocentres": "S"
+ },
+ "AIC": {
+  "source": "PDB",
+  "id": "3NDV",
+  "comp_id": "AIC",
+  "chain": "A",
+  "residue": 375,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 20.82083336512248,
+  "copies_in_entry": 4,
+  "other_copies": [
+   {
+    "chain": "B",
+    "residue": 376,
+    "altlocs": []
+   },
+   {
+    "chain": "C",
+    "residue": 375,
+    "altlocs": []
+   },
+   {
+    "chain": "D",
+    "residue": 374,
+    "altlocs": []
+   }
+  ],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.1 (2023-09-06)",
+  "stereocentres": "RRRS"
+ },
+ "MIY": {
+  "source": "PDB",
+  "id": "2XPV",
+  "comp_id": "MIY",
+  "chain": "A",
+  "residue": 1209,
+  "altlocs_in_residue": [
+   "A",
+   "B"
+  ],
+  "altloc_used": [
+   "A"
+  ],
+  "occupancy": [
+   0.6000000238418579,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 17.949696916522402,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.3 (2023-12-20)",
+  "stereocentres": "RSSS"
+ },
+ "C04": {
+  "source": "PDB",
+  "id": "4KOU",
+  "comp_id": "C04",
+  "chain": "A",
+  "residue": 206,
+  "altlocs_in_residue": [
+   "A",
+   "B"
+  ],
+  "altloc_used": [
+   "A"
+  ],
+  "occupancy": [
+   0.5,
+   0.5
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 39.77966645558675,
+  "copies_in_entry": 2,
+  "other_copies": [
+   {
+    "chain": "A",
+    "residue": 207,
+    "altlocs": []
+   }
+  ],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.5 (2023-09-20)",
+  "stereocentres": "RR"
+ },
+ "715": {
+  "source": "PDB",
+  "id": "7Y4G",
+  "comp_id": "715",
+  "chain": "A",
+  "residue": 801,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   0.41999998688697815,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [
+   "C39",
+   "C42",
+   "F45"
+  ],
+  "mean_B": 30.347857407161168,
+  "copies_in_entry": 3,
+  "other_copies": [
+   {
+    "chain": "B",
+    "residue": 801,
+    "altlocs": []
+   },
+   {
+    "chain": "C",
+    "residue": 801,
+    "altlocs": []
+   }
+  ],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.2 (2023-08-30)",
+  "stereocentres": "R"
+ },
+ "DM2": {
+  "source": "PDB",
+  "id": "1P20",
+  "comp_id": "DM2",
+  "chain": "A",
+  "residue": 7,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 8.383846185146234,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.5 (2024-04-03)",
+  "stereocentres": "SSRSSS"
+ },
+ "0XZ": {
+  "source": "PDB",
+  "id": "4GV1",
+  "comp_id": "0XZ",
+  "chain": "A",
+  "residue": 501,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 14.110666656494141,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.3 (2024-10-16)",
+  "stereocentres": "S"
+ },
+ "OW0": {
+  "source": "PDB",
+  "id": "8CVD",
+  "comp_id": "OW0",
+  "chain": "A",
+  "residue": 410,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   0.9700000286102295,
+   0.9700000286102295
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 18.71222721446644,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.3 (2026-03-04)",
+  "stereocentres": "RsSSSR"
+ },
+ "GG2": {
+  "source": "PDB",
+  "id": "6W70",
+  "comp_id": "GG2",
+  "chain": "A",
+  "residue": 303,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 14.474999904632568,
+  "copies_in_entry": 2,
+  "other_copies": [
+   {
+    "chain": "C",
+    "residue": 201,
+    "altlocs": []
+   }
+  ],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.3 (2024-04-03)",
+  "stereocentres": ""
+ },
+ "C87": {
+  "source": "PDB",
+  "id": "8BXH",
+  "comp_id": "C87",
+  "chain": "A",
+  "residue": 1201,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 30.33063107152139,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0001,
+  "coordinate_version": "1.2 (2024-11-06)",
+  "stereocentres": ""
+ },
+ "GCZ": {
+  "source": "PDB",
+  "id": "4ZFC",
+  "comp_id": "GCZ",
+  "chain": "A",
+  "residue": 402,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 33.40909090909091,
+  "copies_in_entry": 2,
+  "other_copies": [
+   {
+    "chain": "B",
+    "residue": 402,
+    "altlocs": []
+   }
+  ],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.1 (2024-03-20)",
+  "stereocentres": "SR"
+ },
+ "3E8": {
+  "source": "PDB",
+  "id": "4R1V",
+  "comp_id": "3E8",
+  "chain": "A",
+  "residue": 1401,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 16.964324281022357,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.2 (2024-02-28)",
+  "stereocentres": ""
+ },
+ "Q4J": {
+  "source": "PDB",
+  "id": "7JU5",
+  "comp_id": "Q4J",
+  "chain": "A",
+  "residue": 1101,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 30.481282014113205,
+  "copies_in_entry": 2,
+  "other_copies": [
+   {
+    "chain": "B",
+    "residue": 1101,
+    "altlocs": []
+   }
+  ],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.3 (2023-10-18)",
+  "stereocentres": "rSS"
+ },
+ "2HB": {
+  "source": "PDB",
+  "id": "5UT5",
+  "comp_id": "2HB",
+  "chain": "A",
+  "residue": 905,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 31.539333279927572,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.5 (2023-10-04)",
+  "stereocentres": ""
+ },
+ "9CR": {
+  "source": "PDB",
+  "id": "5M24",
+  "comp_id": "9CR",
+  "chain": "A",
+  "residue": 501,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 17.446818221699107,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.1 (2024-01-17)",
+  "stereocentres": ""
+ },
+ "YG7": {
+  "source": "PDB",
+  "id": "9GU8",
+  "comp_id": "YG7",
+  "chain": "B",
+  "residue": 204,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 59.73050204190341,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0001,
+  "coordinate_version": "1.1 (2025-12-10)",
+  "stereocentres": ""
+ },
+ "FUA": {
+  "source": "PDB",
+  "id": "7A1U",
+  "comp_id": "FUA",
+  "chain": "A",
+  "residue": 401,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   0.7900000214576721,
+   0.7900000214576721
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 35.15144141944679,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0001,
+  "coordinate_version": "2.2 (2024-01-31)",
+  "stereocentres": "SSRRSSRSSS"
+ },
+ "TAZ": {
+  "source": "PDB",
+  "id": "9ENY",
+  "comp_id": "TAZ",
+  "chain": "B",
+  "residue": 301,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 33.181396675109866,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0007,
+  "coordinate_version": "2.0 (2026-10-28)",
+  "stereocentres": "SSR"
+ },
+ "7OU": {
+  "source": "PDB",
+  "id": "7VL7",
+  "comp_id": "7OU",
+  "chain": "A",
+  "residue": 801,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 25.760791460673016,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.1 (2024-05-29)",
+  "stereocentres": "SRSSR"
+ },
+ "DXC": {
+  "source": "PDB",
+  "id": "1OS6",
+  "comp_id": "DXC",
+  "chain": "A",
+  "residue": 75,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 13.202142885753087,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "3.0 (2026-08-12)",
+  "stereocentres": "RRSRRRSSSR"
+ },
+ "VDN": {
+  "source": "PDB",
+  "id": "1XP0",
+  "comp_id": "VDN",
+  "chain": "A",
+  "residue": 201,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 43.43764720243566,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.4 (2024-02-14)",
+  "stereocentres": ""
+ },
+ "D7D": {
+  "source": "PDB",
+  "id": "6BBV",
+  "comp_id": "D7D",
+  "chain": "A",
+  "residue": 1201,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 14.89545471018011,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.3 (2024-03-13)",
+  "stereocentres": "ss"
+ },
+ "TFP": {
+  "source": "PDB",
+  "id": "9HKE",
+  "comp_id": "TFP",
+  "chain": "A",
+  "residue": 403,
+  "altlocs_in_residue": [
+   "A",
+   "B"
+  ],
+  "altloc_used": [
+   "A"
+  ],
+  "occupancy": [
+   0.6349999904632568,
+   0.6349999904632568
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 39.48712955202375,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0001,
+  "coordinate_version": "1.1 (2025-06-18)",
+  "stereocentres": ""
+ },
+ "KOV": {
+  "source": "PDB",
+  "id": "4KOV",
+  "comp_id": "KOV",
+  "chain": "A",
+  "residue": 204,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 24.864138077045308,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.4 (2023-09-20)",
+  "stereocentres": "RR"
+ },
+ "RTL": {
+  "source": "PDB",
+  "id": "5HBS",
+  "comp_id": "RTL",
+  "chain": "A",
+  "residue": 201,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 6.883333297002883,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.5 (2023-09-27)",
+  "stereocentres": ""
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "grid": {
+  "n": 251,
+  "saddles": 0,
+  "lowest_eigenvalue": 0.008406341535932029,
+  "median_max_force": 0.0004868008775676773,
+  "max_force": 0.0025600151419157835
+ },
+ "drugs": {
+  "n": 600,
+  "saddles": 0,
+  "lowest_eigenvalue": -0.008387682305641943,
+  "median_max_force": 0.0012474761102278728,
+  "max_force": 0.009773999651112142
+ }
+}

@@ -15,7 +15,7 @@
    "quantity": "gauche - anti",
    "dft": -0.9138536646787543,
    "experiment": -0.8,
-   "err": 0.5,
+   "err": 0.09,
    "mmff94": -0.629443164645517,
    "classes_kept": true,
    "seconds": 286.3

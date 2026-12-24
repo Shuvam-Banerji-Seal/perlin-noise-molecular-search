@@ -67,6 +67,7 @@ def run(
     n_starts: int = 1,
     small_rings: bool = False,
     strict: bool = False,
+    pool: int = 0,
 ) -> dict:
     """One search from the start shared by all methods of a seed. ``method`` is ``etkdg`` or a kick of ``proposals``.
 
@@ -77,7 +78,8 @@ def run(
     which bring new rings and new torsions at once; they never get a kick.
     The search starts from the lowest of ``n_starts`` relaxed embeddings; those after the first are steps 1, 2, ... of
     the budget. ``small_rings`` is passed to ETKDG for starts and moves. ``strict`` replaces the CIP check by
-    ``isomer_check``.
+    ``isomer_check``. With ``pool > 0`` only the first ``pool`` grafts generate a new geometry; the later ones reuse
+    one of these at random, which saves most of the cost of the embeddings.
     All-atom coordinates are returned for the ``n_full`` lowest minima, for re-scoring with other energy models.
     """
     system = _system(smiles)
@@ -103,6 +105,7 @@ def run(
     best, cpu = [e], [time.process_time() - c0]
     count = {"grafts": 0, "grafts_accepted": 0, "accepted": 0, "rejected_stereo": 0, "unconverged": 0}
     start_rng = np.random.default_rng([seed, START_STREAM])
+    stock: list[np.ndarray] = []
     for step in range(1, n_steps + 1):
         graft = False
         if step < n_starts and proposal is not None:
@@ -126,7 +129,14 @@ def run(
             if graft:
                 g = int(graft_rng.integers(1, 2**31 - 1))
                 if keep >= 1 or (keep > 0 and graft_rng.random() < keep):
-                    trial = system.graft(xyz, g, small_rings)
+                    fresh = None
+                    if pool > 0:
+                        if len(stock) < pool:
+                            stock.append(system.embed_random(g, small_rings))
+                            fresh = stock[-1]
+                        else:
+                            fresh = stock[g % pool]
+                    trial = system.graft(xyz, g, small_rings, fresh)
                     trial = system.apply_delta(trial, delta) if kick else trial
                 else:
                     trial = system.embed_random(g, small_rings)

@@ -36,5 +36,2167 @@
   "decane": 46,
   "imatinib": 10,
   "tetraglyme": 21
- }
+ },
+ "rows": [
+  {
+   "molecule": "ala3",
+   "label": "etkdg",
+   "seed": 0,
+   "recall": 0.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "etkdg",
+   "seed": 1,
+   "recall": 0.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "etkdg",
+   "seed": 2,
+   "recall": 0.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "etkdg",
+   "seed": 3,
+   "recall": 0.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "etkdg",
+   "seed": 4,
+   "recall": 0.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "etkdg",
+   "seed": 5,
+   "recall": 0.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "etkdg",
+   "seed": 6,
+   "recall": 0.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "etkdg",
+   "seed": 7,
+   "recall": 0.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "etkdg",
+   "seed": 8,
+   "recall": 0.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "etkdg",
+   "seed": 9,
+   "recall": 0.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "reset",
+   "seed": 0,
+   "recall": 0.3333333333333333
+  },
+  {
+   "molecule": "ala3",
+   "label": "reset",
+   "seed": 1,
+   "recall": 0.6666666666666666
+  },
+  {
+   "molecule": "ala3",
+   "label": "reset",
+   "seed": 2,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "reset",
+   "seed": 3,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "reset",
+   "seed": 4,
+   "recall": 0.3333333333333333
+  },
+  {
+   "molecule": "ala3",
+   "label": "reset",
+   "seed": 5,
+   "recall": 0.6666666666666666
+  },
+  {
+   "molecule": "ala3",
+   "label": "reset",
+   "seed": 6,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "reset",
+   "seed": 7,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "reset",
+   "seed": 8,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "reset",
+   "seed": 9,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-iid",
+   "seed": 0,
+   "recall": 0.6666666666666666
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-iid",
+   "seed": 1,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-iid",
+   "seed": 2,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-iid",
+   "seed": 3,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-iid",
+   "seed": 4,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-iid",
+   "seed": 5,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-iid",
+   "seed": 6,
+   "recall": 0.6666666666666666
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-iid",
+   "seed": 7,
+   "recall": 0.6666666666666666
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-iid",
+   "seed": 8,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-iid",
+   "seed": 9,
+   "recall": 0.3333333333333333
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=2)",
+   "seed": 0,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=2)",
+   "seed": 1,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=2)",
+   "seed": 2,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=2)",
+   "seed": 3,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=2)",
+   "seed": 4,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=2)",
+   "seed": 5,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=2)",
+   "seed": 6,
+   "recall": 0.6666666666666666
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=2)",
+   "seed": 7,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=2)",
+   "seed": 8,
+   "recall": 0.3333333333333333
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=2)",
+   "seed": 9,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=4)",
+   "seed": 0,
+   "recall": 0.6666666666666666
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=4)",
+   "seed": 1,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=4)",
+   "seed": 2,
+   "recall": 0.6666666666666666
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=4)",
+   "seed": 3,
+   "recall": 0.6666666666666666
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=4)",
+   "seed": 4,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=4)",
+   "seed": 5,
+   "recall": 0.6666666666666666
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=4)",
+   "seed": 6,
+   "recall": 0.6666666666666666
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=4)",
+   "seed": 7,
+   "recall": 0.3333333333333333
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=4)",
+   "seed": 8,
+   "recall": 0.6666666666666666
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=4)",
+   "seed": 9,
+   "recall": 0.3333333333333333
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=8)",
+   "seed": 0,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=8)",
+   "seed": 1,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=8)",
+   "seed": 2,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=8)",
+   "seed": 3,
+   "recall": 0.3333333333333333
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=8)",
+   "seed": 4,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=8)",
+   "seed": 5,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=8)",
+   "seed": 6,
+   "recall": 0.6666666666666666
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=8)",
+   "seed": 7,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=8)",
+   "seed": 8,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "gauss-corr(L=8)",
+   "seed": 9,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=2)",
+   "seed": 0,
+   "recall": 0.6666666666666666
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=2)",
+   "seed": 1,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=2)",
+   "seed": 2,
+   "recall": 0.6666666666666666
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=2)",
+   "seed": 3,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=2)",
+   "seed": 4,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=2)",
+   "seed": 5,
+   "recall": 0.6666666666666666
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=2)",
+   "seed": 6,
+   "recall": 0.3333333333333333
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=2)",
+   "seed": 7,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=2)",
+   "seed": 8,
+   "recall": 0.3333333333333333
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=2)",
+   "seed": 9,
+   "recall": 0.6666666666666666
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=4)",
+   "seed": 0,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=4)",
+   "seed": 1,
+   "recall": 0.6666666666666666
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=4)",
+   "seed": 2,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=4)",
+   "seed": 3,
+   "recall": 0.3333333333333333
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=4)",
+   "seed": 4,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=4)",
+   "seed": 5,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=4)",
+   "seed": 6,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=4)",
+   "seed": 7,
+   "recall": 0.3333333333333333
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=4)",
+   "seed": 8,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=4)",
+   "seed": 9,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=8)",
+   "seed": 0,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=8)",
+   "seed": 1,
+   "recall": 0.3333333333333333
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=8)",
+   "seed": 2,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=8)",
+   "seed": 3,
+   "recall": 0.6666666666666666
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=8)",
+   "seed": 4,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=8)",
+   "seed": 5,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=8)",
+   "seed": 6,
+   "recall": 0.3333333333333333
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=8)",
+   "seed": 7,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=8)",
+   "seed": 8,
+   "recall": 1.0
+  },
+  {
+   "molecule": "ala3",
+   "label": "perlin(L=8)",
+   "seed": 9,
+   "recall": 1.0
+  },
+  {
+   "molecule": "decane",
+   "label": "etkdg",
+   "seed": 0,
+   "recall": 0.8695652173913043
+  },
+  {
+   "molecule": "decane",
+   "label": "etkdg",
+   "seed": 1,
+   "recall": 0.9130434782608695
+  },
+  {
+   "molecule": "decane",
+   "label": "etkdg",
+   "seed": 2,
+   "recall": 0.8913043478260869
+  },
+  {
+   "molecule": "decane",
+   "label": "etkdg",
+   "seed": 3,
+   "recall": 0.8260869565217391
+  },
+  {
+   "molecule": "decane",
+   "label": "etkdg",
+   "seed": 4,
+   "recall": 0.8913043478260869
+  },
+  {
+   "molecule": "decane",
+   "label": "etkdg",
+   "seed": 5,
+   "recall": 0.8695652173913043
+  },
+  {
+   "molecule": "decane",
+   "label": "etkdg",
+   "seed": 6,
+   "recall": 0.8260869565217391
+  },
+  {
+   "molecule": "decane",
+   "label": "etkdg",
+   "seed": 7,
+   "recall": 0.9347826086956522
+  },
+  {
+   "molecule": "decane",
+   "label": "etkdg",
+   "seed": 8,
+   "recall": 0.782608695652174
+  },
+  {
+   "molecule": "decane",
+   "label": "etkdg",
+   "seed": 9,
+   "recall": 0.8695652173913043
+  },
+  {
+   "molecule": "decane",
+   "label": "reset",
+   "seed": 0,
+   "recall": 0.6739130434782609
+  },
+  {
+   "molecule": "decane",
+   "label": "reset",
+   "seed": 1,
+   "recall": 0.6086956521739131
+  },
+  {
+   "molecule": "decane",
+   "label": "reset",
+   "seed": 2,
+   "recall": 0.6304347826086957
+  },
+  {
+   "molecule": "decane",
+   "label": "reset",
+   "seed": 3,
+   "recall": 0.6739130434782609
+  },
+  {
+   "molecule": "decane",
+   "label": "reset",
+   "seed": 4,
+   "recall": 0.782608695652174
+  },
+  {
+   "molecule": "decane",
+   "label": "reset",
+   "seed": 5,
+   "recall": 0.782608695652174
+  },
+  {
+   "molecule": "decane",
+   "label": "reset",
+   "seed": 6,
+   "recall": 0.8695652173913043
+  },
+  {
+   "molecule": "decane",
+   "label": "reset",
+   "seed": 7,
+   "recall": 0.8043478260869565
+  },
+  {
+   "molecule": "decane",
+   "label": "reset",
+   "seed": 8,
+   "recall": 0.8043478260869565
+  },
+  {
+   "molecule": "decane",
+   "label": "reset",
+   "seed": 9,
+   "recall": 0.782608695652174
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-iid",
+   "seed": 0,
+   "recall": 0.8043478260869565
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-iid",
+   "seed": 1,
+   "recall": 0.8478260869565217
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-iid",
+   "seed": 2,
+   "recall": 0.6304347826086957
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-iid",
+   "seed": 3,
+   "recall": 0.7608695652173914
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-iid",
+   "seed": 4,
+   "recall": 0.6739130434782609
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-iid",
+   "seed": 5,
+   "recall": 0.5434782608695652
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-iid",
+   "seed": 6,
+   "recall": 0.8478260869565217
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-iid",
+   "seed": 7,
+   "recall": 0.6304347826086957
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-iid",
+   "seed": 8,
+   "recall": 0.782608695652174
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-iid",
+   "seed": 9,
+   "recall": 0.782608695652174
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=2)",
+   "seed": 0,
+   "recall": 0.717391304347826
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=2)",
+   "seed": 1,
+   "recall": 0.6739130434782609
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=2)",
+   "seed": 2,
+   "recall": 0.7608695652173914
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=2)",
+   "seed": 3,
+   "recall": 0.6521739130434783
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=2)",
+   "seed": 4,
+   "recall": 0.717391304347826
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=2)",
+   "seed": 5,
+   "recall": 0.8043478260869565
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=2)",
+   "seed": 6,
+   "recall": 0.7608695652173914
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=2)",
+   "seed": 7,
+   "recall": 0.717391304347826
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=2)",
+   "seed": 8,
+   "recall": 0.6956521739130435
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=2)",
+   "seed": 9,
+   "recall": 0.7391304347826086
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=4)",
+   "seed": 0,
+   "recall": 0.6739130434782609
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=4)",
+   "seed": 1,
+   "recall": 0.6521739130434783
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=4)",
+   "seed": 2,
+   "recall": 0.717391304347826
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=4)",
+   "seed": 3,
+   "recall": 0.717391304347826
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=4)",
+   "seed": 4,
+   "recall": 0.6086956521739131
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=4)",
+   "seed": 5,
+   "recall": 0.5869565217391305
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=4)",
+   "seed": 6,
+   "recall": 0.6956521739130435
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=4)",
+   "seed": 7,
+   "recall": 0.6956521739130435
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=4)",
+   "seed": 8,
+   "recall": 0.7391304347826086
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=4)",
+   "seed": 9,
+   "recall": 0.782608695652174
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=8)",
+   "seed": 0,
+   "recall": 0.6086956521739131
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=8)",
+   "seed": 1,
+   "recall": 0.7608695652173914
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=8)",
+   "seed": 2,
+   "recall": 0.5
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=8)",
+   "seed": 3,
+   "recall": 0.717391304347826
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=8)",
+   "seed": 4,
+   "recall": 0.7391304347826086
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=8)",
+   "seed": 5,
+   "recall": 0.6086956521739131
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=8)",
+   "seed": 6,
+   "recall": 0.5869565217391305
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=8)",
+   "seed": 7,
+   "recall": 0.6086956521739131
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=8)",
+   "seed": 8,
+   "recall": 0.6086956521739131
+  },
+  {
+   "molecule": "decane",
+   "label": "gauss-corr(L=8)",
+   "seed": 9,
+   "recall": 0.6521739130434783
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=2)",
+   "seed": 0,
+   "recall": 0.6304347826086957
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=2)",
+   "seed": 1,
+   "recall": 0.6086956521739131
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=2)",
+   "seed": 2,
+   "recall": 0.8478260869565217
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=2)",
+   "seed": 3,
+   "recall": 0.6956521739130435
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=2)",
+   "seed": 4,
+   "recall": 0.782608695652174
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=2)",
+   "seed": 5,
+   "recall": 0.717391304347826
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=2)",
+   "seed": 6,
+   "recall": 0.7391304347826086
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=2)",
+   "seed": 7,
+   "recall": 0.6521739130434783
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=2)",
+   "seed": 8,
+   "recall": 0.782608695652174
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=2)",
+   "seed": 9,
+   "recall": 0.782608695652174
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=4)",
+   "seed": 0,
+   "recall": 0.6956521739130435
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=4)",
+   "seed": 1,
+   "recall": 0.7608695652173914
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=4)",
+   "seed": 2,
+   "recall": 0.6739130434782609
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=4)",
+   "seed": 3,
+   "recall": 0.6521739130434783
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=4)",
+   "seed": 4,
+   "recall": 0.7608695652173914
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=4)",
+   "seed": 5,
+   "recall": 0.6521739130434783
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=4)",
+   "seed": 6,
+   "recall": 0.7391304347826086
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=4)",
+   "seed": 7,
+   "recall": 0.782608695652174
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=4)",
+   "seed": 8,
+   "recall": 0.782608695652174
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=4)",
+   "seed": 9,
+   "recall": 0.782608695652174
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=8)",
+   "seed": 0,
+   "recall": 0.717391304347826
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=8)",
+   "seed": 1,
+   "recall": 0.6739130434782609
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=8)",
+   "seed": 2,
+   "recall": 0.6086956521739131
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=8)",
+   "seed": 3,
+   "recall": 0.6086956521739131
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=8)",
+   "seed": 4,
+   "recall": 0.6521739130434783
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=8)",
+   "seed": 5,
+   "recall": 0.6521739130434783
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=8)",
+   "seed": 6,
+   "recall": 0.6086956521739131
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=8)",
+   "seed": 7,
+   "recall": 0.5652173913043478
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=8)",
+   "seed": 8,
+   "recall": 0.782608695652174
+  },
+  {
+   "molecule": "decane",
+   "label": "perlin(L=8)",
+   "seed": 9,
+   "recall": 0.5869565217391305
+  },
+  {
+   "molecule": "imatinib",
+   "label": "etkdg",
+   "seed": 0,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "etkdg",
+   "seed": 1,
+   "recall": 0.1
+  },
+  {
+   "molecule": "imatinib",
+   "label": "etkdg",
+   "seed": 2,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "etkdg",
+   "seed": 3,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "etkdg",
+   "seed": 4,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "etkdg",
+   "seed": 5,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "etkdg",
+   "seed": 6,
+   "recall": 0.1
+  },
+  {
+   "molecule": "imatinib",
+   "label": "etkdg",
+   "seed": 7,
+   "recall": 0.1
+  },
+  {
+   "molecule": "imatinib",
+   "label": "etkdg",
+   "seed": 8,
+   "recall": 0.1
+  },
+  {
+   "molecule": "imatinib",
+   "label": "etkdg",
+   "seed": 9,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "reset",
+   "seed": 0,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "reset",
+   "seed": 1,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "reset",
+   "seed": 2,
+   "recall": 0.8
+  },
+  {
+   "molecule": "imatinib",
+   "label": "reset",
+   "seed": 3,
+   "recall": 0.7
+  },
+  {
+   "molecule": "imatinib",
+   "label": "reset",
+   "seed": 4,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "reset",
+   "seed": 5,
+   "recall": 0.6
+  },
+  {
+   "molecule": "imatinib",
+   "label": "reset",
+   "seed": 6,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "reset",
+   "seed": 7,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "reset",
+   "seed": 8,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "reset",
+   "seed": 9,
+   "recall": 0.2
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-iid",
+   "seed": 0,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-iid",
+   "seed": 1,
+   "recall": 0.5
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-iid",
+   "seed": 2,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-iid",
+   "seed": 3,
+   "recall": 0.7
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-iid",
+   "seed": 4,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-iid",
+   "seed": 5,
+   "recall": 0.5
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-iid",
+   "seed": 6,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-iid",
+   "seed": 7,
+   "recall": 0.5
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-iid",
+   "seed": 8,
+   "recall": 0.8
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-iid",
+   "seed": 9,
+   "recall": 0.7
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=2)",
+   "seed": 0,
+   "recall": 0.5
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=2)",
+   "seed": 1,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=2)",
+   "seed": 2,
+   "recall": 0.4
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=2)",
+   "seed": 3,
+   "recall": 0.8
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=2)",
+   "seed": 4,
+   "recall": 0.5
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=2)",
+   "seed": 5,
+   "recall": 0.8
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=2)",
+   "seed": 6,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=2)",
+   "seed": 7,
+   "recall": 0.7
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=2)",
+   "seed": 8,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=2)",
+   "seed": 9,
+   "recall": 0.9
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=4)",
+   "seed": 0,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=4)",
+   "seed": 1,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=4)",
+   "seed": 2,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=4)",
+   "seed": 3,
+   "recall": 0.5
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=4)",
+   "seed": 4,
+   "recall": 0.3
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=4)",
+   "seed": 5,
+   "recall": 0.4
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=4)",
+   "seed": 6,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=4)",
+   "seed": 7,
+   "recall": 0.8
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=4)",
+   "seed": 8,
+   "recall": 0.3
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=4)",
+   "seed": 9,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=8)",
+   "seed": 0,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=8)",
+   "seed": 1,
+   "recall": 0.5
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=8)",
+   "seed": 2,
+   "recall": 0.4
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=8)",
+   "seed": 3,
+   "recall": 0.7
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=8)",
+   "seed": 4,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=8)",
+   "seed": 5,
+   "recall": 0.4
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=8)",
+   "seed": 6,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=8)",
+   "seed": 7,
+   "recall": 0.8
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=8)",
+   "seed": 8,
+   "recall": 0.6
+  },
+  {
+   "molecule": "imatinib",
+   "label": "gauss-corr(L=8)",
+   "seed": 9,
+   "recall": 0.5
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=2)",
+   "seed": 0,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=2)",
+   "seed": 1,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=2)",
+   "seed": 2,
+   "recall": 0.5
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=2)",
+   "seed": 3,
+   "recall": 0.4
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=2)",
+   "seed": 4,
+   "recall": 0.5
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=2)",
+   "seed": 5,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=2)",
+   "seed": 6,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=2)",
+   "seed": 7,
+   "recall": 0.7
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=2)",
+   "seed": 8,
+   "recall": 0.7
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=2)",
+   "seed": 9,
+   "recall": 0.9
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=4)",
+   "seed": 0,
+   "recall": 0.9
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=4)",
+   "seed": 1,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=4)",
+   "seed": 2,
+   "recall": 0.9
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=4)",
+   "seed": 3,
+   "recall": 0.6
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=4)",
+   "seed": 4,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=4)",
+   "seed": 5,
+   "recall": 0.5
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=4)",
+   "seed": 6,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=4)",
+   "seed": 7,
+   "recall": 0.4
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=4)",
+   "seed": 8,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=4)",
+   "seed": 9,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=8)",
+   "seed": 0,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=8)",
+   "seed": 1,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=8)",
+   "seed": 2,
+   "recall": 0.7
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=8)",
+   "seed": 3,
+   "recall": 0.5
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=8)",
+   "seed": 4,
+   "recall": 0.8
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=8)",
+   "seed": 5,
+   "recall": 0.4
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=8)",
+   "seed": 6,
+   "recall": 0.0
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=8)",
+   "seed": 7,
+   "recall": 0.6
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=8)",
+   "seed": 8,
+   "recall": 0.6
+  },
+  {
+   "molecule": "imatinib",
+   "label": "perlin(L=8)",
+   "seed": 9,
+   "recall": 0.0
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "etkdg",
+   "seed": 0,
+   "recall": 0.0
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "etkdg",
+   "seed": 1,
+   "recall": 0.0
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "etkdg",
+   "seed": 2,
+   "recall": 0.0
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "etkdg",
+   "seed": 3,
+   "recall": 0.0
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "etkdg",
+   "seed": 4,
+   "recall": 0.0
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "etkdg",
+   "seed": 5,
+   "recall": 0.0
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "etkdg",
+   "seed": 6,
+   "recall": 0.0
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "etkdg",
+   "seed": 7,
+   "recall": 0.0
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "etkdg",
+   "seed": 8,
+   "recall": 0.0
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "etkdg",
+   "seed": 9,
+   "recall": 0.0
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "reset",
+   "seed": 0,
+   "recall": 0.047619047619047616
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "reset",
+   "seed": 1,
+   "recall": 0.42857142857142855
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "reset",
+   "seed": 2,
+   "recall": 0.14285714285714285
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "reset",
+   "seed": 3,
+   "recall": 0.23809523809523808
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "reset",
+   "seed": 4,
+   "recall": 0.09523809523809523
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "reset",
+   "seed": 5,
+   "recall": 0.09523809523809523
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "reset",
+   "seed": 6,
+   "recall": 0.14285714285714285
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "reset",
+   "seed": 7,
+   "recall": 0.14285714285714285
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "reset",
+   "seed": 8,
+   "recall": 0.19047619047619047
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "reset",
+   "seed": 9,
+   "recall": 0.5714285714285714
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-iid",
+   "seed": 0,
+   "recall": 0.09523809523809523
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-iid",
+   "seed": 1,
+   "recall": 0.0
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-iid",
+   "seed": 2,
+   "recall": 0.09523809523809523
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-iid",
+   "seed": 3,
+   "recall": 0.047619047619047616
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-iid",
+   "seed": 4,
+   "recall": 0.19047619047619047
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-iid",
+   "seed": 5,
+   "recall": 0.047619047619047616
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-iid",
+   "seed": 6,
+   "recall": 0.19047619047619047
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-iid",
+   "seed": 7,
+   "recall": 0.14285714285714285
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-iid",
+   "seed": 8,
+   "recall": 0.09523809523809523
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-iid",
+   "seed": 9,
+   "recall": 0.047619047619047616
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=2)",
+   "seed": 0,
+   "recall": 0.09523809523809523
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=2)",
+   "seed": 1,
+   "recall": 0.047619047619047616
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=2)",
+   "seed": 2,
+   "recall": 0.047619047619047616
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=2)",
+   "seed": 3,
+   "recall": 0.09523809523809523
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=2)",
+   "seed": 4,
+   "recall": 0.19047619047619047
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=2)",
+   "seed": 5,
+   "recall": 0.19047619047619047
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=2)",
+   "seed": 6,
+   "recall": 0.23809523809523808
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=2)",
+   "seed": 7,
+   "recall": 0.047619047619047616
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=2)",
+   "seed": 8,
+   "recall": 0.047619047619047616
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=2)",
+   "seed": 9,
+   "recall": 0.047619047619047616
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=4)",
+   "seed": 0,
+   "recall": 0.42857142857142855
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=4)",
+   "seed": 1,
+   "recall": 0.23809523809523808
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=4)",
+   "seed": 2,
+   "recall": 0.047619047619047616
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=4)",
+   "seed": 3,
+   "recall": 0.09523809523809523
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=4)",
+   "seed": 4,
+   "recall": 0.2857142857142857
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=4)",
+   "seed": 5,
+   "recall": 0.047619047619047616
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=4)",
+   "seed": 6,
+   "recall": 0.0
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=4)",
+   "seed": 7,
+   "recall": 0.23809523809523808
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=4)",
+   "seed": 8,
+   "recall": 0.047619047619047616
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=4)",
+   "seed": 9,
+   "recall": 0.047619047619047616
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=8)",
+   "seed": 0,
+   "recall": 0.42857142857142855
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=8)",
+   "seed": 1,
+   "recall": 0.38095238095238093
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=8)",
+   "seed": 2,
+   "recall": 0.3333333333333333
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=8)",
+   "seed": 3,
+   "recall": 0.42857142857142855
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=8)",
+   "seed": 4,
+   "recall": 0.14285714285714285
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=8)",
+   "seed": 5,
+   "recall": 0.047619047619047616
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=8)",
+   "seed": 6,
+   "recall": 0.23809523809523808
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=8)",
+   "seed": 7,
+   "recall": 0.19047619047619047
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=8)",
+   "seed": 8,
+   "recall": 0.42857142857142855
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "gauss-corr(L=8)",
+   "seed": 9,
+   "recall": 0.5238095238095238
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=2)",
+   "seed": 0,
+   "recall": 0.14285714285714285
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=2)",
+   "seed": 1,
+   "recall": 0.09523809523809523
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=2)",
+   "seed": 2,
+   "recall": 0.14285714285714285
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=2)",
+   "seed": 3,
+   "recall": 0.047619047619047616
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=2)",
+   "seed": 4,
+   "recall": 0.14285714285714285
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=2)",
+   "seed": 5,
+   "recall": 0.14285714285714285
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=2)",
+   "seed": 6,
+   "recall": 0.09523809523809523
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=2)",
+   "seed": 7,
+   "recall": 0.047619047619047616
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=2)",
+   "seed": 8,
+   "recall": 0.09523809523809523
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=2)",
+   "seed": 9,
+   "recall": 0.047619047619047616
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=4)",
+   "seed": 0,
+   "recall": 0.19047619047619047
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=4)",
+   "seed": 1,
+   "recall": 0.2857142857142857
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=4)",
+   "seed": 2,
+   "recall": 0.2857142857142857
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=4)",
+   "seed": 3,
+   "recall": 0.047619047619047616
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=4)",
+   "seed": 4,
+   "recall": 0.2857142857142857
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=4)",
+   "seed": 5,
+   "recall": 0.19047619047619047
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=4)",
+   "seed": 6,
+   "recall": 0.23809523809523808
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=4)",
+   "seed": 7,
+   "recall": 0.2857142857142857
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=4)",
+   "seed": 8,
+   "recall": 0.047619047619047616
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=4)",
+   "seed": 9,
+   "recall": 0.19047619047619047
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=8)",
+   "seed": 0,
+   "recall": 0.3333333333333333
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=8)",
+   "seed": 1,
+   "recall": 0.3333333333333333
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=8)",
+   "seed": 2,
+   "recall": 0.38095238095238093
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=8)",
+   "seed": 3,
+   "recall": 0.23809523809523808
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=8)",
+   "seed": 4,
+   "recall": 0.47619047619047616
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=8)",
+   "seed": 5,
+   "recall": 0.23809523809523808
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=8)",
+   "seed": 6,
+   "recall": 0.3333333333333333
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=8)",
+   "seed": 7,
+   "recall": 0.3333333333333333
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=8)",
+   "seed": 8,
+   "recall": 0.2857142857142857
+  },
+  {
+   "molecule": "tetraglyme",
+   "label": "perlin(L=8)",
+   "seed": 9,
+   "recall": 0.3333333333333333
+  }
+ ]
 }

@@ -4,9 +4,10 @@ occupancies, B factors, number of other copies, and the coordinate version (PDB 
 The stored heavy-atom coordinates are matched back to the deposited file, so this documents the structures actually
 used rather than re-running the selection. Needs gemmi:
 
-    uv run --with gemmi python scripts/record_provenance.py [cache_dir]
+    uv run --with gemmi python scripts/record_provenance.py [cache_dir]            # first set, and the tuning molecules
+    uv run --with gemmi python scripts/record_provenance.py [cache_dir] heldout    # the 60 new drug molecules
 
-Output: data/experimental/provenance.json
+Output: data/<set>/provenance.json
 """
 
 import gzip
@@ -22,7 +23,8 @@ import numpy as np
 from rdkit import Chem
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data" / "experimental"
+HELDOUT = "heldout" in sys.argv[2:]
+DATA = ROOT / "data" / ("heldout" if HELDOUT else "experimental")
 CACHE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/tmp/perlin_mole_structures")
 
 
@@ -123,7 +125,9 @@ def cod(name: str, info: dict) -> dict:
 def main() -> None:
     CACHE.mkdir(parents=True, exist_ok=True)
     manifest = json.loads((DATA / "manifest.json").read_text())
-    used = json.loads((ROOT / "results" / "experimental" / "experimental.json").read_text())["structures"]
+    first = json.loads((ROOT / "results" / "experimental" / "experimental.json").read_text())["structures"]
+    tuning = json.loads((ROOT / "results" / "ringgraft" / "dev.json").read_text())["n_reference"]
+    used = manifest if HELDOUT else [*first, *(n for n in tuning if n not in first)]
     with ThreadPoolExecutor(6) as pool:
         rec = pool.map(lambda n: (pdb if manifest[n]["source"] == "PDB" else cod)(n, manifest[n]), used)
         out = dict(zip(used, rec, strict=True))

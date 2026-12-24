@@ -63,6 +63,17 @@ def job(args):
     }
 
 
+def rmse_interval(df: list[np.ndarray], ref: float, n: int = 10_000) -> list[float] | None:
+    """95% bootstrap interval of the r.m.s. error: resample noise fields, then simulations within each field."""
+    rng, out = np.random.default_rng(0), []
+    for _ in range(n):
+        x = np.concatenate([rng.choice(df[i], len(df[i])) for i in rng.integers(0, len(df), len(df))])
+        x = x[np.isfinite(x)]
+        if x.size:
+            out.append(np.sqrt(np.mean((x - ref) ** 2)))
+    return [float(v) for v in np.percentile(out, [2.5, 97.5])] if out else None
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--steps", type=int, default=400_000)
@@ -102,7 +113,9 @@ def main() -> None:
             "frac_walkers_crossed": float((tr > 0).mean()),
             "dF_mean": float(df[fin].mean()) if fin.any() else None,
             "dF_rmse": float(np.sqrt(np.mean((df[fin] - ref) ** 2))) if fin.any() else None,
+            "dF_rmse_ci95": rmse_interval([np.array(r["dF"]) for r in rr], ref),
             "frac_finite_dF": float(fin.mean()),
+            "dF": [[x if np.isfinite(x) else None for x in r["dF"]] for r in rr],
         }
     res = {
         "exact_dF": ref,

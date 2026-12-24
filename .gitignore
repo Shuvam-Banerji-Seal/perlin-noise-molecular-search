@@ -15,6 +15,9 @@ results/ringgraft/confirm.pkl
 results/ringgraft/confirm_full.pkl
 results/ringgraft/dev.pkl
 results/ringgraft/starts.pkl
+results/ringgraft/kicks.pkl
+results/ringgraft/pool.pkl
+results/ringgraft/drugeq.pkl
 results/ringgraft/ani_search_state.pkl
 release_assets/
 results/cartesian/raw.pkl

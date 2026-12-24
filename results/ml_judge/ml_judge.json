@@ -14,7 +14,7 @@
    "molecule": "1,2-difluoroethane",
    "quantity": "gauche - anti",
    "experiment": -0.8,
-   "err": 0.5,
+   "err": 0.09,
    "mmff94": -0.629443164645517,
    "ani2x": -0.09746394667308778,
    "ani_converged": 3,

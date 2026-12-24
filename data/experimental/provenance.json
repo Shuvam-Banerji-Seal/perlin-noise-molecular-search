@@ -440,5 +440,141 @@
   "temperature_K": "298(2)",
   "coordinate_version": "COD revision 301803 (2025-08-19)",
   "stereocentres": "S"
+ },
+ "bosutinib": {
+  "source": "PDB",
+  "id": "5I9X",
+  "comp_id": "DB8",
+  "chain": "A",
+  "residue": 1001,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 16.66972221268548,
+  "copies_in_entry": 1,
+  "other_copies": [],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.4 (2024-01-10)",
+  "stereocentres": ""
+ },
+ "donepezil": {
+  "source": "PDB",
+  "id": "6O4W",
+  "comp_id": "E20",
+  "chain": "A",
+  "residue": 604,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 35.39428561074393,
+  "copies_in_entry": 2,
+  "other_copies": [
+   {
+    "chain": "B",
+    "residue": 604,
+    "altlocs": []
+   }
+  ],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.5 (2024-11-13)",
+  "stereocentres": "R"
+ },
+ "ponatinib": {
+  "source": "PDB",
+  "id": "9GUA",
+  "comp_id": "0LI",
+  "chain": "B",
+  "residue": 204,
+  "altlocs_in_residue": [],
+  "altloc_used": [],
+  "occupancy": [
+   1.0,
+   1.0
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 22.3493553797404,
+  "copies_in_entry": 8,
+  "other_copies": [
+   {
+    "chain": "B",
+    "residue": 205,
+    "altlocs": []
+   },
+   {
+    "chain": "B",
+    "residue": 206,
+    "altlocs": []
+   },
+   {
+    "chain": "B",
+    "residue": 207,
+    "altlocs": []
+   },
+   {
+    "chain": "D",
+    "residue": 204,
+    "altlocs": []
+   },
+   {
+    "chain": "D",
+    "residue": 205,
+    "altlocs": []
+   },
+   {
+    "chain": "D",
+    "residue": 206,
+    "altlocs": []
+   },
+   {
+    "chain": "D",
+    "residue": 207,
+    "altlocs": []
+   }
+  ],
+  "max_atom_distance_to_deposit": 0.0001,
+  "coordinate_version": "1.0 (2026-04-08)",
+  "stereocentres": ""
+ },
+ "raloxifene": {
+  "source": "PDB",
+  "id": "9F8H",
+  "comp_id": "RAL",
+  "chain": "A",
+  "residue": 201,
+  "altlocs_in_residue": [
+   "A",
+   "B"
+  ],
+  "altloc_used": [
+   "A"
+  ],
+  "occupancy": [
+   0.550000011920929,
+   0.550000011920929
+  ],
+  "atoms_below_half_occupancy": [],
+  "mean_B": 18.077058764065015,
+  "copies_in_entry": 2,
+  "other_copies": [
+   {
+    "chain": "B",
+    "residue": 201,
+    "altlocs": [
+     "A",
+     "B"
+    ]
+   }
+  ],
+  "max_atom_distance_to_deposit": 0.0,
+  "coordinate_version": "1.0 (2025-04-16)",
+  "stereocentres": ""
  }
 }

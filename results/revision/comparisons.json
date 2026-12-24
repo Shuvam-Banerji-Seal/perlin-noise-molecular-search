@@ -1,0 +1,590 @@
+[
+ {
+  "test": "Five test molecules",
+  "setting": "400 runs each",
+  "measure": "recall",
+  "n": 2000,
+  "mean": -0.004628898893459135,
+  "ci95": [
+   -0.014651989662486297,
+   0.0053257377183099225
+  ],
+  "limit": 0.0036160228241621274,
+  "p": 0.04417793680861907,
+  "planned": true
+ },
+ {
+  "test": "Five test molecules",
+  "setting": "400 runs each",
+  "measure": "relaxations to GM",
+  "n": 2000,
+  "mean": 0.9709999999999999,
+  "ci95": [
+   -7.9906125,
+   9.777799999999996
+  ],
+  "limit": 6.568624999999998,
+  "p": 0.6614806589049644,
+  "planned": true
+ },
+ {
+  "test": "40 new drug molecules",
+  "setting": "ring moves, 10 seeds",
+  "measure": "coverage",
+  "n": 400,
+  "mean": -0.0036564001375729723,
+  "ci95": [
+   -0.014518767621195625,
+   0.006817239884707827
+  ],
+  "limit": 0.005741844925152133,
+  "p": 0.5569739280659705,
+  "planned": true
+ },
+ {
+  "test": "40 new drug molecules",
+  "setting": "no ring moves, 10 seeds",
+  "measure": "coverage",
+  "n": 400,
+  "mean": 0.008134235573995558,
+  "ci95": [
+   -0.005462704610262473,
+   0.02173117575825359
+  ],
+  "limit": 0.01919226049591391,
+  "p": 0.13332242255639037,
+  "planned": true
+ },
+ {
+  "test": "40 new drug molecules",
+  "setting": "no ring moves, 40 seeds",
+  "measure": "coverage",
+  "n": 1600,
+  "mean": 0.004988207281695367,
+  "ci95": [
+   -0.0019264983021903097,
+   0.011902912865581044
+  ],
+  "limit": 0.010611750934763828,
+  "p": 0.08570187021781255,
+  "planned": true
+ },
+ {
+  "test": "LJ$_{38}$, first repeat",
+  "setting": "$L=2$, 100 new seeds",
+  "measure": "success",
+  "n": 100,
+  "mean": 0.1,
+  "ci95": [
+   -0.04447980534348691,
+   0.24007619966314026
+  ],
+  "limit": 0.21797044247810252,
+  "p": 0.22032849417661093,
+  "planned": true
+ },
+ {
+  "test": "LJ$_{38}$, second repeat",
+  "setting": "$L=2$, 300 new seeds",
+  "measure": "success",
+  "n": 300,
+  "mean": 0.016666666666666666,
+  "ci95": [
+   -0.0626398692679123,
+   0.09576562146415589
+  ],
+  "limit": 0.08306055752300402,
+  "p": 0.741591942446161,
+  "planned": true
+ },
+ {
+  "test": "Low temperature, repeat",
+  "setting": "$L=4$, 30 new seeds$^{\\ddagger}$",
+  "measure": "recall",
+  "n": 90,
+  "mean": -0.007758656139485155,
+  "ci95": [
+   -0.03982294493790607,
+   0.024606310140636568
+  ],
+  "limit": 0.018975810099514767,
+  "p": 0.45338939767881303,
+  "planned": true
+ },
+ {
+  "test": "Four flexible molecules",
+  "setting": "$\\sigma=30^\\circ$, $L=4$",
+  "measure": "coverage",
+  "n": 40,
+  "mean": 0.006269799411772789,
+  "ci95": [
+   -0.0505688186322343,
+   0.06269312479384559
+  ],
+  "limit": 0.05357567784710671,
+  "p": 0.8912999066432321,
+  "planned": false
+ },
+ {
+  "test": "Four flexible molecules",
+  "setting": "$\\sigma=30^\\circ$, $L=8$",
+  "measure": "coverage",
+  "n": 40,
+  "mean": -0.02557617290398245,
+  "ci95": [
+   -0.09073512796461476,
+   0.0397428954041313
+  ],
+  "limit": 0.029647060095151685,
+  "p": 0.6689762319963095,
+  "planned": false
+ },
+ {
+  "test": "Four flexible molecules",
+  "setting": "$\\sigma=60^\\circ$, $L=2$",
+  "measure": "coverage",
+  "n": 40,
+  "mean": -0.06412947479981158,
+  "ci95": [
+   -0.13645316915920863,
+   0.006134597268016903
+  ],
+  "limit": -0.004030179664894712,
+  "p": 0.01607273881618822,
+  "planned": false
+ },
+ {
+  "test": "Four flexible molecules",
+  "setting": "$\\sigma=60^\\circ$, $L=4$",
+  "measure": "coverage",
+  "n": 40,
+  "mean": 0.04645738005517798,
+  "ci95": [
+   -0.0488780669621829,
+   0.14081953182827536
+  ],
+  "limit": 0.12583125504676665,
+  "p": 0.16192408916693557,
+  "planned": false
+ },
+ {
+  "test": "Four flexible molecules",
+  "setting": "$\\sigma=60^\\circ$, $L=8$",
+  "measure": "coverage",
+  "n": 40,
+  "mean": -0.03663279725455891,
+  "ci95": [
+   -0.10527715160487183,
+   0.034640927806002274
+  ],
+  "limit": 0.022448459895027226,
+  "p": 0.37385328769966786,
+  "planned": false
+ },
+ {
+  "test": "Four flexible molecules",
+  "setting": "$\\sigma=120^\\circ$, $L=4$",
+  "measure": "coverage",
+  "n": 40,
+  "mean": -0.006961121196622324,
+  "ci95": [
+   -0.0763843265954425,
+   0.06728957631671514
+  ],
+  "limit": 0.055750933660865316,
+  "p": 0.47064335737872787,
+  "planned": false
+ },
+ {
+  "test": "Four flexible molecules",
+  "setting": "$\\sigma=120^\\circ$, $L=8$",
+  "measure": "coverage",
+  "n": 40,
+  "mean": -0.022073350024966694,
+  "ci95": [
+   -0.05871950945626178,
+   0.023411963942584692
+  ],
+  "limit": 0.015224037859919628,
+  "p": 0.008661577402052817,
+  "planned": false
+ },
+ {
+  "test": "Same runs, ANI-2x energies",
+  "setting": "$\\sigma=60^\\circ$, $L=2$",
+  "measure": "coverage",
+  "n": 40,
+  "mean": -0.06535714285714286,
+  "ci95": [
+   -0.132550983436853,
+   0.000980978260869523
+  ],
+  "limit": -0.010206262939958612,
+  "p": 0.08508343173028865,
+  "planned": false
+ },
+ {
+  "test": "Same runs, ANI-2x energies",
+  "setting": "$\\sigma=60^\\circ$, $L=4$",
+  "measure": "coverage",
+  "n": 40,
+  "mean": 0.0912784679089027,
+  "ci95": [
+   0.008855460662525889,
+   0.1780234213250516
+  ],
+  "limit": 0.16432789855072466,
+  "p": 0.036872956977201846,
+  "planned": false
+ },
+ {
+  "test": "Same runs, ANI-2x energies",
+  "setting": "$\\sigma=60^\\circ$, $L=8$",
+  "measure": "coverage",
+  "n": 40,
+  "mean": -0.018964803312629407,
+  "ci95": [
+   -0.09020471014492755,
+   0.057868918219461676
+  ],
+  "limit": 0.04436930641821944,
+  "p": 0.5304913344572957,
+  "planned": false
+ },
+ {
+  "test": "Ingredient test",
+  "setting": "5 molecules, 20 seeds",
+  "measure": "recall",
+  "n": 100,
+  "mean": 0.029780343205689168,
+  "ci95": [
+   -0.017056290933110962,
+   0.07719008423202686
+  ],
+  "limit": 0.06927872286351412,
+  "p": 0.292501015865395,
+  "planned": false
+ },
+ {
+  "test": "Ingredient test",
+  "setting": "5 molecules, 20 seeds",
+  "measure": "relaxations to GM",
+  "n": 100,
+  "mean": -1.9899999999999998,
+  "ci95": [
+   -46.64,
+   41.710499999999996
+  ],
+  "limit": 38.91,
+  "p": 0.9551797748391837,
+  "planned": false
+ },
+ {
+  "test": "Alanine dipeptide map",
+  "setting": "$L=2$, 100 relaxations",
+  "measure": "recall",
+  "n": 10,
+  "mean": 0.07777777777777775,
+  "ci95": [
+   0.011111111111111105,
+   0.13333333333333336
+  ],
+  "limit": 0.1333333333333333,
+  "p": 0.140625,
+  "planned": false
+ },
+ {
+  "test": "X-ray conformations",
+  "setting": "16 structures",
+  "measure": "lowest RMSD (\\AA)",
+  "n": 160,
+  "mean": -0.009951552791574954,
+  "ci95": [
+   -0.03715644377903116,
+   0.017331588093050188
+  ],
+  "limit": 0.03265752408314438,
+  "p": 0.8080263039813126,
+  "planned": false
+ },
+ {
+  "test": "C$_{10}$H$_{22}$ isomers",
+  "setting": "5 isomers",
+  "measure": "recall",
+  "n": 50,
+  "mean": 0.001291800022711538,
+  "ci95": [
+   -0.022887483094379782,
+   0.023069660774285187
+  ],
+  "limit": 0.020069157008697925,
+  "p": 0.37544200127388716,
+  "planned": false
+ },
+ {
+  "test": "Diastereomers",
+  "setting": "2 dipeptides",
+  "measure": "recall",
+  "n": 20,
+  "mean": -0.05452380952380952,
+  "ci95": [
+   -0.09642857142857145,
+   -0.013333333333333336
+  ],
+  "limit": -0.019750000000000153,
+  "p": 0.053444577319817915,
+  "planned": false
+ },
+ {
+  "test": "Enantiomers",
+  "setting": "4 pairs",
+  "measure": "recall",
+  "n": 80,
+  "mean": -0.02833333333333334,
+  "ci95": [
+   -0.06574404761904762,
+   0.010774553571428551
+  ],
+  "limit": 0.004419642857142847,
+  "p": 0.15844508346280317,
+  "planned": false
+ },
+ {
+  "test": "12--18 torsions",
+  "setting": "$\\sigma=60^\\circ$, $L=8$",
+  "measure": "coverage",
+  "n": 40,
+  "mean": -0.002393379877033853,
+  "ci95": [
+   -0.01407490891178921,
+   0.008302217640814503
+  ],
+  "limit": 0.006726032377817748,
+  "p": 0.4103309947014462,
+  "planned": false
+ },
+ {
+  "test": "12--18 torsions",
+  "setting": "$\\sigma=120^\\circ$, $L=8$",
+  "measure": "coverage",
+  "n": 40,
+  "mean": -0.015609842234223422,
+  "ci95": [
+   -0.03921231420017002,
+   0.008698889420192018
+  ],
+  "limit": 0.00431241249124912,
+  "p": 0.12815665962504322,
+  "planned": false
+ },
+ {
+  "test": "Low temperature",
+  "setting": "$L=4$",
+  "measure": "recall",
+  "n": 30,
+  "mean": 0.050339254872933635,
+  "ci95": [
+   0.013147128670120899,
+   0.08781805144337528
+  ],
+  "limit": 0.08181069578090301,
+  "p": 0.026281055171683693,
+  "planned": false
+ },
+ {
+  "test": "Low temperature",
+  "setting": "$L=8$",
+  "measure": "recall",
+  "n": 30,
+  "mean": 0.006973229706390328,
+  "ci95": [
+   -0.03968842524056254,
+   0.05463021218850233
+  ],
+  "limit": 0.04737632617813964,
+  "p": 0.8717226875798799,
+  "planned": false
+ },
+ {
+  "test": "High temperature",
+  "setting": "$L=4$",
+  "measure": "recall",
+  "n": 30,
+  "mean": 0.003071798667653588,
+  "ci95": [
+   -0.017568159388107574,
+   0.02471009129040216
+  ],
+  "limit": 0.021024549716259555,
+  "p": 0.970170369479439,
+  "planned": false
+ },
+ {
+  "test": "High temperature",
+  "setting": "$L=8$",
+  "measure": "recall",
+  "n": 30,
+  "mean": 0.007124352331606221,
+  "ci95": [
+   -0.01927276091783863,
+   0.0356200653836664
+  ],
+  "limit": 0.03072600542807794,
+  "p": 0.8312571112279388,
+  "planned": false
+ },
+ {
+  "test": "Direct atom moves",
+  "setting": "$L=2$\\,\\AA",
+  "measure": "recall",
+  "n": 40,
+  "mean": -0.00451728208827966,
+  "ci95": [
+   -0.04668524589731937,
+   0.03753346750297479
+  ],
+  "limit": 0.03077731919159738,
+  "p": 0.7072538676488545,
+  "planned": false
+ },
+ {
+  "test": "Direct atom moves",
+  "setting": "$L=4$\\,\\AA",
+  "measure": "recall",
+  "n": 40,
+  "mean": 0.008885735132906704,
+  "ci95": [
+   -0.032054299030722676,
+   0.05057891657843696
+  ],
+  "limit": 0.04378659970579691,
+  "p": 0.8662881890064086,
+  "planned": false
+ },
+ {
+  "test": "No relaxation",
+  "setting": "$\\sigma=5$ to $20^\\circ$",
+  "measure": "log mobility ratio",
+  "n": 54,
+  "mean": -0.0006394805546336385,
+  "ci95": [
+   -0.036636114234771956,
+   0.03977288382130592
+  ],
+  "limit": 0.032741473242811646,
+  "p": 0.4668808793095286,
+  "planned": false
+ },
+ {
+  "test": "LJ$_{13}$",
+  "setting": "$L=2$, 30 seeds",
+  "measure": "success",
+  "n": 30,
+  "mean": 0.0,
+  "ci95": [
+   -0.11351339317399697,
+   0.11351339317399696
+  ],
+  "limit": 0.08272430812513393,
+  "p": 1.0,
+  "planned": false
+ },
+ {
+  "test": "LJ$_{13}$",
+  "setting": "$L=4$, 30 seeds",
+  "measure": "success",
+  "n": 30,
+  "mean": 0.0,
+  "ci95": [
+   -0.11351339317399697,
+   0.11351339317399696
+  ],
+  "limit": 0.08272430812513393,
+  "p": 1.0,
+  "planned": false
+ },
+ {
+  "test": "LJ$_{19}$",
+  "setting": "$L=2$, 30 seeds",
+  "measure": "success",
+  "n": 30,
+  "mean": 0.0,
+  "ci95": [
+   -0.11351339317399697,
+   0.11351339317399696
+  ],
+  "limit": 0.08272430812513393,
+  "p": 1.0,
+  "planned": false
+ },
+ {
+  "test": "LJ$_{19}$",
+  "setting": "$L=4$, 30 seeds",
+  "measure": "success",
+  "n": 30,
+  "mean": 0.0,
+  "ci95": [
+   -0.11351339317399697,
+   0.11351339317399696
+  ],
+  "limit": 0.08272430812513393,
+  "p": 1.0,
+  "planned": false
+ },
+ {
+  "test": "LJ$_{26}$",
+  "setting": "$L=2$, 30 seeds",
+  "measure": "success",
+  "n": 30,
+  "mean": -0.03333333333333333,
+  "ci95": [
+   -0.16670390991409206,
+   0.08396383961310111
+  ],
+  "limit": 0.05214845172926929,
+  "p": 1.0,
+  "planned": false
+ },
+ {
+  "test": "LJ$_{26}$",
+  "setting": "$L=4$, 30 seeds",
+  "measure": "success",
+  "n": 30,
+  "mean": 0.03333333333333333,
+  "ci95": [
+   -0.13669180225937483,
+   0.20657279051713193
+  ],
+  "limit": 0.1741728964836079,
+  "p": 1.0,
+  "planned": false
+ },
+ {
+  "test": "LJ$_{38}$",
+  "setting": "$L=2$, 30 seeds",
+  "measure": "success",
+  "n": 30,
+  "mean": 0.2,
+  "ci95": [
+   -0.06375396857435023,
+   0.43547903956635436
+  ],
+  "limit": 0.40020594585583685,
+  "p": 0.210113525390625,
+  "planned": false
+ },
+ {
+  "test": "LJ$_{38}$",
+  "setting": "$L=4$, 30 seeds",
+  "measure": "success",
+  "n": 30,
+  "mean": 0.13333333333333333,
+  "ci95": [
+   -0.08062930453033262,
+   0.34004465157818553
+  ],
+  "limit": 0.3062109339054597,
+  "p": 0.34375,
+  "planned": false
+ }
+]

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Regenerate every result and figure of the study from scratch. Uses all cores.
-# On a 24-core node + one A100: roughly 18-20 h in total (MMFF relaxations dominate; the tetraglyme grid is
+# On a 24-core node + one A100: roughly 23-25 h in total (MMFF relaxations dominate; the tetraglyme grid is
 # 531k relaxations; the LJ38 confirmation/replication is ~50 CPU-h; DFT ~1-2 GPU-h).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -63,7 +63,7 @@ uv run python scripts/revision_analyses.py               # covariance, temporal,
 uv run python scripts/analyse_equivalence.py
 uv run --with gemmi python scripts/record_provenance.py  # exact ligand copies and coordinate versions
 
-# held-out test of ring moves (plan: results/ringgraft/PREREGISTRATION.md); about 75 CPU-h, plus 4-5 h on the GPU
+# held-out test of ring moves (plan: results/ringgraft/PREREGISTRATION.md); about 125 CPU-h, plus 4-5 h on the GPU
 # (the 60 drug molecules are in data/heldout; scripts/fetch_heldout.py selected them, a later database may differ)
 uv run python scripts/run_ringgraft.py dev                   # tuning on molecules used before
 uv run python scripts/analyse_ringgraft.py dev
@@ -73,6 +73,14 @@ uv run python scripts/ringgraft_checks.py                    # mechanism, sensit
 uv run python scripts/ringgraft_checks.py chairs
 uv run python scripts/run_ringgraft_grid.py run && uv run python scripts/run_ringgraft_grid.py analyse
 uv run python scripts/run_ringgraft_starts.py run && uv run python scripts/run_ringgraft_starts.py analyse   # better starts
+uv run python scripts/run_ringgraft_kicks.py run && uv run python scripts/run_ringgraft_kicks.py analyse     # other kick sizes
+uv run python scripts/run_ringgraft_pool.py run && uv run python scripts/run_ringgraft_pool.py analyse       # shared structures
+uv run python scripts/run_drug_equivalence.py run && uv run python scripts/run_drug_equivalence.py analyse   # Perlin on the drugs
+uv run python scripts/ringgraft_mechanism.py                 # which minima are gained
+uv run python scripts/ringgraft_lists.py                     # do the gains depend on the list of minima?
+uv run python scripts/ringmove_example.py && uv run python scripts/ringmove_example.py curves   # Figure 6 and the gallery
+uv run python scripts/check_minima.py                        # second derivatives of stored minima
+uv run --with gemmi python scripts/record_provenance.py /tmp/perlin_mole_structures heldout
 for part in search judge dft analyse; do
   uv run --extra gpu --extra dft python scripts/run_ringgraft_gpu.py "$part"
 done

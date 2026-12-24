@@ -60,6 +60,20 @@ def test_rate_and_returned_structures():
         assert np.allclose(heavy, xyz[system.heavy_idx])
 
 
+def test_pool_of_geometries(monkeypatch):
+    """A large pool changes nothing; a small one embeds only that many geometries."""
+    new = run(MORPHOLINE, "gauss-corr", 1, 40, rate=0.5, kick=True)
+    same = run(MORPHOLINE, "gauss-corr", 1, 40, rate=0.5, kick=True, pool=100)
+    assert np.array_equal(new["best_trace"], same["best_trace"])
+    system = _system(MORPHOLINE)
+    calls = []
+    embed = type(system).embed_random
+    monkeypatch.setattr(type(system), "embed_random", lambda self, *a: calls.append(a) or embed(self, *a))
+    r = run(MORPHOLINE, "gauss-corr", 1, 40, rate=0.5, kick=True, pool=3)
+    assert r["grafts"] > 3
+    assert len(calls) - 3 <= 1  # the start may come from the same function
+
+
 def test_best_of_several_starts():
     one = run(MORPHOLINE, "gauss-corr", 1, 12, n_starts=1)
     ten = run(MORPHOLINE, "gauss-corr", 1, 12, n_starts=10)

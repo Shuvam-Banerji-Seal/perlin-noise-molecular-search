@@ -65,7 +65,15 @@ for a, b in [
     res[f"{a} - {b}"] = {"mean_diff": float(d.mean()), "wins": int((d > 0).sum()), "losses": int((d < 0).sum()), "p": p}
     print(f"{a:>16s} - {b:<16s} mean {d.mean():+.3f}  W/L {(d > 0).sum()}/{(d < 0).sum()}  p {p:.3g}")
 json.dump(
-    {"tests": res, "ani_low_sizes": {k: v["n_ani_low"] for k, v in out.items()}},
+    {
+        "tests": res,
+        "ani_low_sizes": {k: v["n_ani_low"] for k, v in out.items()},
+        "rows": [
+            {"molecule": k, "label": lab, "seed": s, "recall": x}
+            for k, v in out.items()
+            for (lab, s), x in v["rec"].items()
+        ],
+    },
     open(ROOT / "results" / "ml_judge" / "ani_recall.json", "w"),
     indent=1,
 )

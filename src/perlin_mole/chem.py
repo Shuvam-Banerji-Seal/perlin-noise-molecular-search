@@ -157,14 +157,16 @@ class TorsionSystem:
                 raise RuntimeError("embedding failed")
         return work.GetConformer().GetPositions()
 
-    def graft(self, xyz: np.ndarray, seed: int, small_rings: bool = False) -> np.ndarray:
-        """The torsions of ``xyz`` on a fresh ETKDG geometry.
+    def graft(
+        self, xyz: np.ndarray, seed: int, small_rings: bool = False, fresh: np.ndarray | None = None
+    ) -> np.ndarray:
+        """The torsions of ``xyz`` on a fresh ETKDG geometry, or on the geometry ``fresh`` if one is given.
 
         Keeps every searched torsion and redraws what a torsion move cannot change: ring conformations, polar
         hydrogens, methyl rotors and invertible nitrogens.
         """
         values = self.torsion_values(xyz)
-        conf = self._load(self.embed_random(seed, small_rings))
+        conf = self._load(self.embed_random(seed, small_rings) if fresh is None else fresh)
         for t, v in zip(self.torsions, values, strict=True):
             rdMolTransforms.SetDihedralRad(conf, *t, float(v))
         return conf.GetPositions()

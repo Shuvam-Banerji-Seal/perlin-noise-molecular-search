@@ -48,7 +48,11 @@ for m in methods:
         for r in runs
         if r["task"]["method"] == m
     ]
-    summary[m] = {"recall_mean": float(np.mean(rec)), "recall_min": float(np.min(rec))}
+    summary[m] = {
+        "recall_mean": float(np.mean(rec)),
+        "recall_min": float(np.min(rec)),
+        "recall": [float(v) for v in rec],
+    }
     print(
         f"{m:11s} recall of minima within 5 kcal/mol after 100 relaxations: "
         f"mean {np.mean(rec):.2f}  min {np.min(rec):.2f}  (10 seeds)"

@@ -10,6 +10,7 @@
   budget         recall gained by the last 10% of the budget on the ablation seeds (reason for the margin)
   memory         gauss-drift minus gauss-ar1 in the equivalence run: two Gaussians that differ in memory (post hoc)
   rings          ETKDG against basin hopping on molecules with and without a puckered ring
+  mirror         enantiomer grids: fraction of one list whose mirror image is in the other, in both directions
 
 uv run python scripts/revision_analyses.py [part ...]   ->  results/revision/<part>.json
 """
@@ -31,7 +32,15 @@ from rdkit import Chem
 
 from perlin_mole import ablation, benchmark
 from perlin_mole.benchmark import KNOWN, MOLECULES, _start, _system
-from perlin_mole.isomers import CONSTITUTIONAL, DIASTEREOMERS, ENANTIOMERS, cip_labels, mirror_smiles
+from perlin_mole.isomers import (
+    CONSTITUTIONAL,
+    DIASTEREOMERS,
+    ENANTIOMERS,
+    atom_order_map,
+    cip_labels,
+    mirror_match,
+    mirror_smiles,
+)
 from perlin_mole.noise.kernel import exact_correlation
 from perlin_mole.proposals import build_proposal
 from perlin_mole.search import SymmetryRMSD
@@ -395,6 +404,54 @@ def contrasts(first: dict) -> dict:
     return out
 
 
+def others() -> dict:
+    """Comparisons of Perlin with a matched Gaussian that the first version of Table 1 left out."""
+    out = {}
+    for folder, tag in (("kT0.3", "cold"), ("kT3", "hot")):
+        rows = load(RES / "hunt" / folder / "ablation.json")["rows"]
+        for q in (4, 8):
+            s = row_strata(rows, f"perlin(L={q})", f"gauss-corr(L={q})", lambda r: r["recall_final"])
+            out[f"{tag}_L{q}"] = summarise(s)
+    rows = load(RES / "cartesian" / "ablation.json")["rows"]
+    out["cartesian_L4"] = summarise(
+        row_strata(rows, "cart-perlin@4", "cart-gauss-field@4", lambda r: r["recall_final"])
+    )
+    rows = load(RES / "ml_judge" / "ani_recall.json")["rows"]
+    for q in (2, 4, 8):
+        out[f"ani_L{q}"] = summarise(row_strata(rows, f"perlin(L={q})", f"gauss-corr(L={q})", lambda r: r["recall"]))
+    m = load(RES / "validation" / "alanine_dipeptide.json")["methods"]
+    out["alanine"] = summarise({"ala1": np.array(m["perlin"]["recall"]) - np.array(m["gauss-corr"]["recall"])})
+    runs = load(RES / "clusters" / "runs.json")
+    for n, q in [(n, 2) for n in (13, 19, 26)] + [(n, 4) for n in (13, 19, 26, 38)]:  # LJ38 at L = 2: lj38()
+        hit = [
+            [
+                r["t_hit"] is not None
+                for r in sorted(runs, key=lambda r: r["seed"])
+                if (r["n"], r["method"]) == (n, f"{lab}@{q}")
+            ]
+            for lab in ("perlin", "gauss-field")
+        ]
+        out[f"LJ{n}" + ("" if q == 2 else "_L4")] = paired_proportions(*hit)
+    return out
+
+
+def simple_moves() -> dict:
+    """Perlin against independent kicks and resets in the equivalence run. Not in the plan; seeds shared by both."""
+    import run_equivalence as q
+    from analyse_equivalence import Runs
+
+    d = Runs(q.load(), {m: grid_targets(m) for m in q.MOLS})
+    out = {}
+    for ref, n in (("gauss-iid", 200), ("reset", 100)):
+        out[f"perlin|{ref}"] = {
+            "recall": summarise(d.strata("perlin", ref, n, d.recall)),
+            "rmst": summarise(
+                d.strata("perlin", ref, n, lambda k: min(d.t_global(k), q.BUDGET)), higher_is_better=False
+            ),
+        }
+    return out
+
+
 # ------------------------------------------------------------------------------- rings in the experimental set
 def rings() -> dict:
     ex = load(RES / "experimental" / "experimental.json")
@@ -413,6 +470,10 @@ def rings() -> dict:
             s = row_strata(rows, ref, "etkdg", lambda r: min(r["t_1_censored"], 300), key="method")
             q = row_strata(rows, ref, "etkdg", lambda r: float(r["success_1"]), key="method")
             out[f"{lab}|{ref}"] = {"rmst": summarise(s, higher_is_better=False), "success": summarise(q)}
+    # imatinib's ring has an occupancy of 0.10 in the crystal
+    rows = [r for r in ex["rows"] if puckered[r["molecule"]] and r["molecule"] != "imatinib"]
+    s = row_strata(rows, "perlin", "etkdg", lambda r: min(r["t_1_censored"], 300), key="method")
+    out["puckered without imatinib|perlin"] = {"rmst": summarise(s, higher_is_better=False)}
     return out
 
 
@@ -458,9 +519,45 @@ def ringflips(n: int = 400) -> dict:
     return paired_proportions(a, b)
 
 
+def mirror() -> dict:
+    """Mirror images among the grid lists of two enantiomers, as used for scoring (window 3 kcal/mol)."""
+    pairs = json.loads((RES / "isomers" / "isomers.json").read_text())["enantiomers"]["enantiomer_pairs"]
+    mols = json.loads((RES / "isomers" / "enantiomers" / "report.json").read_text())["molecules"]
+    out = {}
+    for pair in pairs:
+        names = pair.split(" / ")
+        first, second = (mols[n]["smiles"] for n in names)
+        same_order = [slice(None), atom_order_map(first, second)]  # the second in the atom order of the first
+        lists = []
+        for name, order in zip(names, same_order, strict=True):
+            z = np.load(RES / "isomers" / "grids" / f"{name}_systematic.npz")
+            keep, _, _ = reference_targets(z["energies"], z["heavy"], mols[name]["smiles"], 3.0)
+            lists.append([(float(z["energies"][i]), z["heavy"][i][order]) for i in keep])
+        rm = SymmetryRMSD(_system(first).heavy_mol())
+        out[pair] = {
+            "n": [len(x) for x in lists],
+            "a_in_b": mirror_match(lists[0], lists[1], rm),
+            "b_in_a": mirror_match(lists[1], lists[0], rm),
+        }
+    return out
+
+
 def main() -> None:
     parts = sys.argv[1:] or [
-        *("covariance", "temporal", "lj38", "grid", "baselines", "budget", "memory", "ringflips", "rings")
+        *(
+            "covariance",
+            "temporal",
+            "lj38",
+            "grid",
+            "baselines",
+            "budget",
+            "memory",
+            "ringflips",
+            "rings",
+            "others",
+            "simple_moves",
+            "mirror",
+        )
     ]
     OUT.mkdir(parents=True, exist_ok=True)
 
